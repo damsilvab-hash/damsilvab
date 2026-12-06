@@ -1,0 +1,2729 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Guardias · Dra. Luciana Pereyra</title>
+
+    <!-- PWA & Mobile Meta Tags -->
+    <meta name="theme-color" content="#fdf2f8">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Guardias Lu">
+    <meta name="mobile-web-app-capable" content="yes">
+    <link id="pwaManifestLink" rel="manifest" href="">
+    <link id="pwaAppleIconLink" rel="apple-touch-icon" href="">
+    <link id="pwaFaviconLink" rel="icon" type="image/svg+xml" href="">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Google Identity Services -->
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        roseSoft: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                        },
+                        cream: {
+                            50: '#fefcfb',
+                            100: '#fdf8f5',
+                            200: '#f9efe8',
+                        },
+                        sage: {
+                            50: '#f2f7f4',
+                            100: '#e1efe7',
+                            500: '#5c9473',
+                            600: '#46785b',
+                        },
+                        lavender: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 25px -5px rgba(244, 63, 94, 0.08), 0 8px 10px -6px rgba(244, 63, 94, 0.04)',
+                        'card': '0 4px 20px -2px rgba(139, 92, 246, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            background-color: #fff5f7 !important;
+            background-image: linear-gradient(135deg, #fff5f7 0%, #fdf8f5 50%, #f5f3ff 100%) !important;
+            color: #334155 !important;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        #mainApp, .bg-white, .bg-white\/95, .bg-white\/85, .bg-white\/80, .bg-white\/70 {
+            background-color: #ffffff;
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+        .confetti-piece {
+            position: fixed;
+            top: -10px;
+            z-index: 9999;
+            pointer-events: none;
+            animation: fall linear forwards;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #fecdd3; border-radius: 9999px; }
+    </style>
+</head>
+<body class="text-slate-700 antialiased selection:bg-rose-200 selection:text-rose-900 pb-16">
+
+    <!-- PANTALLA DE INGRESO / CONEXIÓN PERSISTENTE -->
+    <div id="loginScreen" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-roseSoft-50 via-cream-100 to-lavender-50">
+        <div class="w-full max-w-md bg-white/95 backdrop-blur-md rounded-[2rem] shadow-soft border border-rose-100 p-6 sm:p-8 text-center animate-pop">
+            <div class="w-20 h-20 mx-auto mb-4 rounded-3xl bg-gradient-to-tr from-rose-100 to-lavender-100 flex items-center justify-center text-4xl shadow-inner">
+                🩺💖
+            </div>
+            <p class="text-xs font-extrabold uppercase tracking-wider text-rose-400 mb-1">
+                Hecho especialmente para vos
+            </p>
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mb-2">
+                Dra. Luciana Pereyra
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-500 leading-relaxed mb-5">
+                Empezá directo en este dispositivo y cargá todas tus guardias cuando quieras; al conectar <strong>Google Drive</strong> se sincronizan automáticamente y tenés respaldos locales siempre listos.
+            </p>
+
+            <div class="mb-4 text-left bg-lavender-50/80 p-3.5 rounded-2xl border border-lavender-100">
+                <label for="loginGoogleClientId" class="block text-[11px] font-bold text-lavender-600 mb-1">
+                    Google OAuth Client ID (opcional, termina en .apps.googleusercontent.com)
+                </label>
+                <input type="text" id="loginGoogleClientId" placeholder="Ej: 1234567890-abc.apps.googleusercontent.com"
+                    class="w-full px-3 py-2 rounded-xl border border-lavender-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-lavender-300">
+            </div>
+
+            <div class="space-y-2.5">
+                <button type="button" onclick="enterLocalSession()"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-rose-400 to-rose-500 hover:from-rose-500 hover:to-rose-600 text-white font-display font-bold text-base shadow-md shadow-rose-200 transition flex items-center justify-center gap-2 active:scale-[0.98]">
+                    <i class="ph-bold ph-heart text-xl"></i>
+                    Entrar en este dispositivo
+                </button>
+                <button type="button" onclick="connectGoogleDrive()"
+                    class="w-full py-3 px-5 rounded-2xl bg-white hover:bg-rose-50 text-slate-700 border-2 border-rose-200 font-display font-bold text-sm transition flex items-center justify-center gap-2.5 active:scale-[0.98]">
+                    <i class="ph-bold ph-google-logo text-xl text-rose-500"></i>
+                    Conectar y sincronizar Google Drive
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <div id="mainApp" class="max-w-xl mx-auto px-4 pt-5 sm:pt-8">
+
+        <!-- BARRA SUPERIOR -->
+        <header class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+                <span class="inline-flex items-center justify-center w-10 h-10 rounded-2xl bg-rose-100 text-rose-500 shadow-sm animate-float">
+                    <i class="ph-fill ph-stethoscope text-xl"></i>
+                </span>
+                <div>
+                    <p id="headerSubtitle" class="text-[11px] font-bold uppercase tracking-wider text-rose-400">
+                        Hecho especialmente para vos, Dra. Luciana Pereyra 💖
+                    </p>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <span id="driveStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                        <span id="driveStatusText" class="text-xs font-semibold text-slate-500">Modo Local</span>
+                        <span id="onlineSyncBadge" class="hidden text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                            ⚡ Online al día
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button type="button" id="installPwaBtn" onclick="promptInstallPwa()" title="Instalar como App"
+                    class="hidden p-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white shadow-card transition active:scale-95 flex items-center gap-1.5 text-xs font-bold">
+                    <i class="ph-bold ph-download-simple text-base"></i>
+                    <span>Instalar App</span>
+                </button>
+
+                <button type="button" onclick="openWhatsAppReportModal()" title="Reporte para WhatsApp"
+                    class="p-2.5 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 shadow-card border border-emerald-200 transition active:scale-95 flex items-center gap-1.5 text-xs font-bold">
+                    <i class="ph-bold ph-whatsapp-logo text-emerald-600 text-base"></i>
+                    <span class="hidden sm:inline">WhatsApp</span>
+                </button>
+
+                <button type="button" onclick="openModal('modalSettings'); switchSettingsTab('perfil')" title="Cuenta Google Drive y Respaldos"
+                    class="p-2.5 rounded-2xl bg-white/85 hover:bg-white text-slate-600 shadow-card border border-rose-100 transition active:scale-95 flex items-center gap-1.5 text-xs font-bold">
+                    <i class="ph-bold ph-google-logo text-rose-500 text-base"></i>
+                    <span class="hidden sm:inline">Drive</span>
+                </button>
+
+                <button type="button" onclick="openModal('modalSettings')" title="Ajustes y Recordatorios"
+                    class="p-2.5 rounded-2xl bg-white/85 hover:bg-white text-slate-600 shadow-card border border-rose-100 transition active:scale-95 relative">
+                    <i class="ph-bold ph-gear text-xl text-slate-600"></i>
+                    <span id="alertBadgeDot" class="hidden absolute top-1.5 right-1.5 w-2.5 h-2.5 bg-rose-500 rounded-full ring-2 ring-white"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- BANNER DE ALERTA POR INACTIVIDAD -->
+        <div id="inactivityBanner" class="hidden mb-4 p-4 rounded-3xl bg-amber-50 border border-amber-200 shadow-sm animate-pop">
+            <div class="flex items-start gap-3">
+                <div class="p-2 rounded-2xl bg-amber-100 text-amber-600 shrink-0">
+                    <i class="ph-fill ph-sparkle text-xl"></i>
+                </div>
+                <div class="flex-1">
+                    <p id="inactivityText" class="text-sm font-bold text-amber-900">
+                        ¡Hola Dra. Lu! Hace 3 días que no anotás guardias.
+                    </p>
+                    <p class="text-xs text-amber-700 mt-0.5">
+                        ¿Estuviste libre descansando o te quedó alguna pendiente por cargar?
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-2.5">
+                        <button type="button" onclick="dismissInactivityToday()" class="px-3 py-1.5 rounded-xl bg-white text-amber-800 border border-amber-200 text-xs font-bold hover:bg-amber-100 transition">
+                            Estuve libre / Sin guardias ✨
+                        </button>
+                        <button type="button" onclick="openModal('modalSettings'); switchSettingsTab('vacaciones')" class="px-3 py-1.5 rounded-xl bg-amber-500 text-white text-xs font-bold hover:bg-amber-600 transition">
+                            Cargar licencia / vacaciones 🌴
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SALUDO Y PERFIL PROFESIONAL -->
+        <section class="mb-5">
+            <h1 id="dynamicGreeting" class="font-display text-2xl sm:text-3xl font-bold text-slate-800 leading-tight">
+                ¡Buenas tardes Dra. Luciana Pereyra! 🌷
+            </h1>
+            <p id="professionalBadgeLine" class="hidden text-xs font-bold text-slate-500 mt-1"></p>
+        </section>
+
+        <!-- TARJETA PRINCIPAL DE CARGA ULTRARRÁPIDA -->
+        <main class="bg-white/95 backdrop-blur-sm rounded-[2rem] p-5 sm:p-6 shadow-soft border border-rose-100 mb-5">
+            <form id="shiftForm" onsubmit="handleSaveShift(event)" class="space-y-5">
+
+                <!-- 1. Selección Dinámica de Institución -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                            <i class="ph-fill ph-hospital text-rose-400 text-base"></i>
+                            1. Institución
+                        </label>
+                        <button type="button" onclick="toggleNewInstitutionBox()" class="text-xs font-bold text-rose-500 hover:text-rose-600 flex items-center gap-1 bg-rose-50 px-2.5 py-1 rounded-full transition">
+                            <i class="ph-bold ph-plus"></i> Agregar lugar
+                        </button>
+                    </div>
+
+                    <div id="institutionsList" class="flex flex-wrap gap-2">
+                        <!-- Renderizado dinámico -->
+                    </div>
+
+                    <!-- Agregar lugar clasificado aparte: Hospital, Sanatorio o Consultorio -->
+                    <div id="newInstitutionBox" class="hidden mt-3 p-3.5 rounded-2xl bg-cream-100 border border-rose-200 space-y-2.5 animate-pop">
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <button type="button" data-place-type="Hospital" onclick="selectPlaceType('Hospital')"
+                                class="place-type-btn py-2 px-2 rounded-xl text-xs font-bold border border-rose-200 bg-rose-500 text-white transition">
+                                Hospital
+                            </button>
+                            <button type="button" data-place-type="Sanatorio" onclick="selectPlaceType('Sanatorio')"
+                                class="place-type-btn py-2 px-2 rounded-xl text-xs font-bold border border-rose-200 bg-white text-slate-600 hover:bg-rose-50 transition">
+                                Sanatorio
+                            </button>
+                            <button type="button" data-place-type="Consultorio" onclick="selectPlaceType('Consultorio')"
+                                class="place-type-btn py-2 px-2 rounded-xl text-xs font-bold border border-rose-200 bg-white text-slate-600 hover:bg-rose-50 transition">
+                                Consultorio
+                            </button>
+                        </div>
+                        <input type="hidden" id="newInstitutionType" value="Hospital">
+                        <div class="flex gap-2">
+                            <input type="text" id="newInstitutionName" placeholder="Ej: Centro de Salud, Clínica del Sol..."
+                                class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-rose-200 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-rose-300">
+                            <button type="button" onclick="addNewInstitution()" class="px-4 py-2 rounded-xl bg-rose-500 text-white text-xs font-bold hover:bg-rose-600 transition shrink-0">
+                                Guardar lugar
+                            </button>
+                        </div>
+                    </div>
+                    <input type="hidden" id="selectedInstitution" value="Sanatorio Roca" required>
+                </div>
+
+                <!-- 2. Fecha de Inicio y Nota Rápida -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="shiftDate" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                            <i class="ph-fill ph-calendar-heart text-lavender-500 text-base"></i>
+                            2. Fecha de inicio
+                        </label>
+                        <input type="date" id="shiftDate" required
+                            class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-rose-100 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300 transition">
+                        <p class="text-[11px] text-slate-400 mt-1 pl-1">
+                            Solo hasta hoy; se imputa al mes de inicio automáticamente.
+                        </p>
+                        <div id="sameDayWarningBox" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold flex items-start gap-2 animate-pop">
+                            <span class="text-base leading-none shrink-0">⚠️</span>
+                            <span id="sameDayWarningText"></span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="shiftNote" class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-1.5 flex items-center gap-1.5">
+                            <i class="ph-fill ph-note-pencil text-rose-400 text-base"></i>
+                            Nota rápida (opcional)
+                        </label>
+                        <input type="text" id="shiftNote" placeholder="Ej: Guardia pasiva, feriado..."
+                            class="w-full px-4 py-3 rounded-2xl bg-cream-100 border border-rose-100 text-sm font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300 transition">
+                    </div>
+                </div>
+
+                <!-- 3. Cantidad de Guardias -->
+                <div>
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                        <i class="ph-fill ph-clock-countdown text-rose-400 text-base"></i>
+                        3. Cantidad de guardias
+                    </label>
+                    <div class="grid grid-cols-5 gap-2 mb-2.5">
+                        <button type="button" data-amount="0.5" onclick="selectShiftAmount(0.5)" class="amount-btn py-3 rounded-2xl border-2 border-rose-100 bg-cream-50 text-slate-700 font-display font-bold text-base transition">0.5</button>
+                        <button type="button" data-amount="1" onclick="selectShiftAmount(1)" class="amount-btn py-3 rounded-2xl border-2 border-lavender-500 bg-lavender-500 text-white font-display font-bold text-base transition">1</button>
+                        <button type="button" data-amount="1.5" onclick="selectShiftAmount(1.5)" class="amount-btn py-3 rounded-2xl border-2 border-rose-100 bg-cream-50 text-slate-700 font-display font-bold text-base transition">1.5</button>
+                        <button type="button" data-amount="2" onclick="selectShiftAmount(2)" class="amount-btn py-3 rounded-2xl border-2 border-rose-100 bg-cream-50 text-slate-700 font-display font-bold text-base transition">2</button>
+                        <button type="button" data-amount="2.5" onclick="selectShiftAmount(2.5)" class="amount-btn py-3 rounded-2xl border-2 border-rose-100 bg-cream-50 text-slate-700 font-display font-bold text-base transition">2.5</button>
+                    </div>
+                    <input type="number" id="customAmountInput" step="0.25" min="0.25" placeholder="Otra cantidad (ej: 3, 4, 0.75...)"
+                        oninput="handleCustomAmount(this.value)"
+                        class="w-full px-4 py-2.5 rounded-2xl bg-cream-100 border border-rose-100 text-sm font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-rose-300 transition">
+                    <input type="hidden" id="selectedAmount" value="1" required>
+                </div>
+
+                <!-- 4. Valor de Guardia / Precio por Hora (Opcional y Plegable) -->
+                <div class="rounded-2xl border border-rose-100 bg-cream-50/80 overflow-hidden">
+                    <button type="button" onclick="toggleRateSection()"
+                        class="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-extrabold uppercase tracking-wider text-slate-500 hover:bg-rose-50/50 transition">
+                        <span class="flex items-center gap-2">
+                            <span>🪙</span>
+                            <span>Valor de guardia o precio por hora (opcional)</span>
+                            <span id="rateBadgePreview" class="text-sage-600 font-extrabold"></span>
+                        </span>
+                        <i id="rateChevron" class="ph-bold ph-caret-down text-base transition-transform duration-200"></i>
+                    </button>
+
+                    <div id="rateSectionBody" class="hidden px-4 pb-4 pt-2 space-y-3 border-t border-rose-100/80">
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="rateModeShiftBtn" onclick="setRateMode('shift')"
+                                class="py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-rose-500 text-white border-rose-500">
+                                Por guardia ($)
+                            </button>
+                            <button type="button" id="rateModeHourBtn" onclick="setRateMode('hour')"
+                                class="py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-white text-slate-600 border-rose-200">
+                                Por hora ($/h)
+                            </button>
+                        </div>
+
+                        <div id="shiftRateInputGroup" class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="rateAmountInput" class="block text-[11px] font-bold text-slate-500 mb-1">Monto por guardia ($)</label>
+                                <input type="number" id="rateAmountInput" min="0" step="100" placeholder="0" oninput="updateEstimatedPreview()"
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-bold">
+                            </div>
+                            <div>
+                                <label for="hoursPerShiftInput" class="block text-[11px] font-bold text-slate-500 mb-1">Horas por guardia</label>
+                                <input type="number" id="hoursPerShiftInput" min="1" max="72" value="24" oninput="updateEstimatedPreview()"
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-bold">
+                            </div>
+                        </div>
+
+                        <div id="hourRateInputGroup" class="hidden grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="hourlyRateInput" class="block text-[11px] font-bold text-slate-500 mb-1">Valor por hora ($)</label>
+                                <input type="number" id="hourlyRateInput" min="0" step="100" placeholder="0" oninput="updateEstimatedPreview()"
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-bold">
+                            </div>
+                            <div>
+                                <label for="hoursPerShiftForHourlyInput" class="block text-[11px] font-bold text-slate-500 mb-1">Horas por guardia</label>
+                                <input type="number" id="hoursPerShiftForHourlyInput" min="1" max="72" value="24" oninput="updateEstimatedPreview()"
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-bold">
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1 text-xs font-bold text-slate-600">
+                            <span>Estimado de esta carga:</span>
+                            <span id="estimatedShiftMoney" class="text-sage-600 font-display text-sm">$0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BOTÓN GIGANTE DE GUARDAR -->
+                <button type="submit" id="saveShiftBtn"
+                    class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-rose-400 via-rose-500 to-rose-500 hover:from-rose-500 hover:to-rose-600 text-white font-display font-bold text-lg shadow-lg shadow-rose-200/80 transition transform hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.99] flex items-center justify-center gap-2.5">
+                    <i class="ph-fill ph-check-circle text-2xl"></i>
+                    <span id="saveBtnLabel">Guardar Guardia</span>
+                </button>
+            </form>
+        </main>
+
+        <!-- NAVEGACIÓN DE SECCIONES / RESÚMENES -->
+        <section class="space-y-4">
+            <!-- Selector de Mes Activo -->
+            <div class="flex items-center justify-between bg-white/85 backdrop-blur-sm px-4 py-3 rounded-2xl shadow-card border border-rose-100">
+                <button type="button" onclick="changeMonth(-1)" class="p-2 rounded-xl hover:bg-rose-50 text-slate-600 transition active:scale-90">
+                    <i class="ph-bold ph-caret-left text-lg"></i>
+                </button>
+                <div class="text-center">
+                    <span id="currentMonthLabel" class="font-display font-bold text-base sm:text-lg text-slate-800 capitalize">
+                        Diciembre 2026
+                    </span>
+                    <p id="monthVacationBadge" class="hidden text-[11px] font-bold text-lavender-600">
+                        🌴 Incluye días de licencia/vacaciones
+                    </p>
+                </div>
+                <button type="button" onclick="changeMonth(1)" class="p-2 rounded-xl hover:bg-rose-50 text-slate-600 transition active:scale-90">
+                    <i class="ph-bold ph-caret-right text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Pestañas de Vista -->
+            <div class="grid grid-cols-3 gap-2 bg-white/70 p-1.5 rounded-2xl border border-rose-100">
+                <button type="button" id="tabBtnRegistro" onclick="switchMainTab('registro')"
+                    class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-rose-500 text-white shadow-sm">
+                    <i class="ph-bold ph-list-heart"></i>
+                    Registro
+                </button>
+                <button type="button" id="tabBtnMensual" onclick="switchMainTab('mensual')"
+                    class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white">
+                    <i class="ph-bold ph-chart-pie-slice"></i>
+                    Mensual
+                </button>
+                <button type="button" id="tabBtnAnual" onclick="switchMainTab('anual')"
+                    class="main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white">
+                    <i class="ph-bold ph-trophy"></i>
+                    Anual
+                </button>
+            </div>
+
+            <!-- VISTA 1: REGISTRO DEL MES -->
+            <div id="viewRegistro" class="space-y-3 animate-pop">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="font-display font-bold text-base text-slate-700">
+                        Guardias cargadas este mes
+                    </h2>
+                    <span id="monthTotalPill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-rose-100 text-rose-600">
+                        0 guardias
+                    </span>
+                </div>
+
+                <div id="shiftsListContainer" class="space-y-2.5">
+                    <!-- Renderizado dinámico -->
+                </div>
+            </div>
+
+            <!-- VISTA 2: RESUMEN MENSUAL -->
+            <div id="viewMensual" class="hidden space-y-3.5 animate-pop">
+                <div class="grid grid-cols-2 gap-3">
+                    <div class="bg-white/95 p-4 rounded-3xl shadow-card border border-rose-100">
+                        <p class="text-[11px] font-extrabold uppercase text-slate-400">Total Guardias</p>
+                        <p id="monthlyTotalShifts" class="font-display text-2xl sm:text-3xl font-bold text-rose-500 mt-1">0</p>
+                        <p id="monthlyTotalHours" class="text-xs font-semibold text-slate-400 mt-0.5">0 hs estimadas</p>
+                    </div>
+                    <div class="bg-white/95 p-4 rounded-3xl shadow-card border border-sage-100">
+                        <p class="text-[11px] font-extrabold uppercase text-slate-400">Ingreso Estimado</p>
+                        <p id="monthlyEstimatedIncome" class="font-display text-2xl sm:text-3xl font-bold text-sage-600 mt-1">$0</p>
+                        <p class="text-xs font-semibold text-slate-400 mt-0.5">Según valores cargados</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/95 p-5 rounded-3xl shadow-card border border-lavender-100">
+                    <h3 class="font-display font-bold text-sm text-slate-700 mb-3 flex items-center gap-1.5">
+                        <i class="ph-fill ph-buildings text-lavender-500"></i>
+                        Desglose por institución
+                    </h3>
+                    <div id="monthlyBreakdownList" class="space-y-2.5">
+                        <!-- Renderizado dinámico -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- VISTA 3: RESUMEN ANUAL -->
+            <div id="viewAnual" class="hidden space-y-3.5 animate-pop">
+                <div class="bg-gradient-to-br from-rose-500 to-rose-400 text-white p-5 rounded-3xl shadow-soft">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold uppercase tracking-wider text-rose-100">
+                                Resumen Anual · <span id="annualYearLabel">2026</span>
+                            </p>
+                            <p id="annualTotalShifts" class="font-display text-3xl sm:text-4xl font-bold mt-1">
+                                0 guardias
+                            </p>
+                            <p id="annualTotalHours" class="text-xs text-rose-100 font-semibold mt-1">
+                                0 horas trabajadas en el año
+                            </p>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-white/20 flex items-center justify-center text-3xl">
+                            🩺✨
+                        </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs font-bold">
+                        <span>Ingreso anual estimado:</span>
+                        <span id="annualEstimatedIncome" class="text-base font-display">$0</span>
+                    </div>
+                </div>
+
+                <div class="bg-white/95 p-5 rounded-3xl shadow-card border border-rose-100">
+                    <h3 class="font-display font-bold text-sm text-slate-700 mb-3">
+                        Guardias por mes (<span id="annualChartYear">2026</span>)
+                    </h3>
+                    <div id="annualMonthsBars" class="space-y-2.5">
+                        <!-- Renderizado dinámico -->
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- MODAL DE REPORTE PARA WHATSAPP -->
+    <div id="modalWhatsApp" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl border border-emerald-100 max-h-[90vh] flex flex-col animate-pop overflow-hidden">
+            <div class="px-6 py-4 border-b border-emerald-100 flex items-center justify-between bg-emerald-50/70">
+                <h2 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <i class="ph-fill ph-whatsapp-logo text-emerald-600 text-xl"></i>
+                    Reporte para WhatsApp
+                </h2>
+                <button type="button" onclick="closeModal('modalWhatsApp')" class="p-2 rounded-full hover:bg-emerald-100 text-slate-600 transition">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-1">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="waScopeMonthBtn" onclick="setWhatsAppReportScope('month')"
+                        class="py-2 px-3 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 transition">
+                        Mes seleccionado
+                    </button>
+                    <button type="button" id="waScopeYearBtn" onclick="setWhatsAppReportScope('year')"
+                        class="py-2 px-3 rounded-xl text-xs font-bold border bg-white text-slate-600 border-emerald-200 transition">
+                        Todo el año
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 text-xs">
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-cream-100 border border-rose-100 font-bold text-slate-700 cursor-pointer">
+                        <span>Detalle por día</span>
+                        <input type="checkbox" id="waIncludeDetailsInput" onchange="refreshWhatsAppReportText()" class="w-4 h-4 accent-emerald-600 rounded">
+                    </label>
+                    <label class="flex items-center justify-between p-2.5 rounded-xl bg-cream-100 border border-rose-100 font-bold text-slate-700 cursor-pointer">
+                        <span>Incluir montos ($)</span>
+                        <input type="checkbox" id="waIncludeIncomeInput" onchange="refreshWhatsAppReportText()" class="w-4 h-4 accent-emerald-600 rounded">
+                    </label>
+                </div>
+
+                <div>
+                    <label for="whatsappReportText" class="block text-[11px] font-extrabold uppercase text-slate-400 mb-1.5">
+                        Mensaje listo para enviar o editar
+                    </label>
+                    <textarea id="whatsappReportText" rows="9"
+                        class="w-full p-3.5 rounded-2xl bg-cream-50 border border-emerald-200 text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-300"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button type="button" onclick="copyWhatsAppReportText()"
+                        class="py-3 px-4 rounded-2xl bg-white hover:bg-emerald-50 text-emerald-700 border-2 border-emerald-200 font-display font-bold text-sm transition flex items-center justify-center gap-1.5">
+                        <i class="ph-bold ph-copy text-lg"></i>
+                        Copiar texto
+                    </button>
+                    <button type="button" onclick="sendWhatsAppReportDirect()"
+                        class="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-sm shadow-md shadow-emerald-200 transition flex items-center justify-center gap-1.5">
+                        <i class="ph-bold ph-paper-plane-tilt text-lg"></i>
+                        Abrir WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE AJUSTES, PERFIL PROFESIONAL, LICENCIAS Y GOOGLE DRIVE -->
+    <div id="modalSettings" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div class="bg-white w-full max-w-lg rounded-t-[2rem] sm:rounded-[2rem] shadow-2xl border border-rose-100 max-h-[90vh] flex flex-col animate-pop overflow-hidden">
+            <!-- Header Modal -->
+            <div class="px-6 py-4 border-b border-rose-100 flex items-center justify-between bg-cream-50">
+                <h2 class="font-display font-bold text-lg text-slate-800 flex items-center gap-2">
+                    <i class="ph-fill ph-sparkle text-rose-500"></i>
+                    Ajustes de Dra. Luciana
+                </h2>
+                <button type="button" onclick="closeModal('modalSettings')" class="p-2 rounded-full hover:bg-rose-100 text-slate-500 transition">
+                    <i class="ph-bold ph-x text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Tabs Modal -->
+            <div class="grid grid-cols-4 gap-1 p-2 bg-rose-50/70 border-b border-rose-100 text-[11px] sm:text-xs font-bold">
+                <button type="button" data-stab="perfil" onclick="switchSettingsTab('perfil')" class="stab-btn py-2 px-1 rounded-xl bg-white text-rose-600 shadow-xs">
+                    Drive y Copia
+                </button>
+                <button type="button" data-stab="alertas" onclick="switchSettingsTab('alertas')" class="stab-btn py-2 px-1 rounded-xl text-slate-600 hover:bg-white/60">
+                    Profesional
+                </button>
+                <button type="button" data-stab="vacaciones" onclick="switchSettingsTab('vacaciones')" class="stab-btn py-2 px-1 rounded-xl text-slate-600 hover:bg-white/60">
+                    Licencias
+                </button>
+                <button type="button" data-stab="lugares" onclick="switchSettingsTab('lugares')" class="stab-btn py-2 px-1 rounded-xl text-slate-600 hover:bg-white/60">
+                    Lugares
+                </button>
+            </div>
+
+            <!-- Contenido Scrollable Modal -->
+            <div class="p-6 overflow-y-auto space-y-5 flex-1">
+                <!-- TAB 1: DRIVE, COPIAS LOCALES Y SUBIR DESDE DISPOSITIVO -->
+                <div id="stab-perfil" class="settings-panel space-y-4">
+                    <div class="p-4 rounded-2xl bg-lavender-50 border border-lavender-100 space-y-2.5">
+                        <p class="text-xs font-extrabold text-lavender-700 uppercase">Google Drive Sync</p>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Trabajá sin interrupciones en el dispositivo con respaldos locales automáticos (incluyendo los domingos sin subir automáticamente) y conectá Google Drive cuando quieras sincronizar en la nube.
+                        </p>
+                        <div>
+                            <label for="settingsGoogleClientId" class="block text-[11px] font-bold text-slate-600 mb-1">Google OAuth Client ID</label>
+                            <input type="text" id="settingsGoogleClientId" placeholder="xxxx.apps.googleusercontent.com"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-lavender-200 text-xs font-semibold">
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-1">
+                            <button type="button" onclick="connectGoogleDrive()" class="px-3.5 py-2 rounded-xl bg-lavender-600 hover:bg-lavender-700 text-white text-xs font-bold transition flex items-center gap-1.5">
+                                <i class="ph-bold ph-google-logo"></i> Conectar / Sincronizar Drive
+                            </button>
+                            <button type="button" onclick="syncToGoogleDrive(true)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-lavender-100 text-lavender-700 border border-lavender-200 text-xs font-bold transition">
+                                Subir ahora
+                            </button>
+                            <button type="button" onclick="loadFromGoogleDrive(true)" class="px-3.5 py-2 rounded-xl bg-white hover:bg-lavender-100 text-lavender-700 border border-lavender-200 text-xs font-bold transition">
+                                Descargar de Drive
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-cream-100 border border-rose-100 flex items-center justify-between gap-3">
+                        <div>
+                            <p class="text-xs font-bold text-slate-700">Guardar copia JSON</p>
+                            <p class="text-[11px] text-slate-500">Elegí dónde guardar el archivo <strong>BU guardias</strong> con la fecha de hoy.</p>
+                        </div>
+                        <button type="button" onclick="exportBackupJson()" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition shrink-0">
+                            Guardar copia
+                        </button>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-sage-50/90 border border-sage-200 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-xs font-extrabold text-sage-600 uppercase">Subir copia desde dispositivo</p>
+                                <p class="text-[11px] text-slate-600">
+                                    Importá un JSON y se suma sin borrar lo que ya tenés cargado.
+                                </p>
+                            </div>
+                            <label class="px-3 py-1.5 rounded-xl bg-white hover:bg-sage-100 text-sage-600 border border-sage-200 text-xs font-bold transition cursor-pointer shrink-0 flex items-center gap-1">
+                                <i class="ph-bold ph-upload-simple"></i>
+                                Subir copia
+                                <input type="file" id="importBackupFileInput" accept="application/json,.json,*/*" onchange="importBackupJsonFile(event)" class="hidden">
+                            </label>
+                        </div>
+                        <div id="localSnapshotsList" class="space-y-1.5 max-h-40 overflow-y-auto">
+                            <!-- Renderizado dinámico -->
+                        </div>
+                    </div>
+
+                    <div class="pt-2 border-t border-rose-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-400 font-semibold">App instalable (PWA) en tu dispositivo</span>
+                        <button type="button" onclick="promptInstallPwa()" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="ph-bold ph-device-mobile"></i> Instalar App
+                        </button>
+                    </div>
+
+                    <div class="pt-2 border-t border-rose-100 flex items-center justify-between">
+                        <span class="text-xs text-slate-400 font-semibold">Sesión activa en este equipo</span>
+                        <button type="button" onclick="logoutSession()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+                            Cerrar sesión
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TAB 2: PERFIL PROFESIONAL Y RECORDATORIOS -->
+                <div id="stab-alertas" class="settings-panel hidden space-y-4">
+                    <div class="p-4 rounded-2xl bg-cream-100 border border-rose-100 space-y-3">
+                        <p class="text-xs font-extrabold uppercase text-rose-400">Datos del profesional</p>
+                        <div>
+                            <label for="profTitleInput" class="block text-[11px] font-bold text-slate-600 mb-1">Nombre / Título profesional</label>
+                            <input type="text" id="profTitleInput" placeholder="Dra. Luciana Pereyra"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-bold">
+                        </div>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <div>
+                                <label for="profSpecialtyInput" class="block text-[11px] font-bold text-slate-600 mb-1">Especialidad</label>
+                                <input type="text" id="profSpecialtyInput" placeholder="Ej: Clínica Médica"
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-semibold">
+                            </div>
+                            <div>
+                                <label for="profLicenseInput" class="block text-[11px] font-bold text-slate-600 mb-1">Matrícula (MP / MN)</label>
+                                <input type="text" id="profLicenseInput" placeholder="Ej: MP 1234"
+                                    class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-semibold">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between p-4 rounded-2xl bg-amber-50/80 border border-amber-200">
+                        <div>
+                            <p class="text-sm font-bold text-slate-800">Aviso cariñoso por inactividad</p>
+                            <p class="text-xs text-slate-500">Te avisa si pasás varios días sin cargar guardias.</p>
+                        </div>
+                        <input type="checkbox" id="inactivityEnabledInput" checked class="w-5 h-5 accent-rose-500 rounded">
+                    </div>
+
+                    <div>
+                        <label for="inactivityDaysInput" class="block text-xs font-bold text-slate-600 mb-1">
+                            Avisar después de cuántos días sin cargas
+                        </label>
+                        <input type="number" id="inactivityDaysInput" min="1" max="30" value="3"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-cream-100 border border-rose-200 text-sm font-bold">
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-3">
+                        <p class="text-xs font-extrabold uppercase text-rose-500">Preferencias de guardado y reporte</p>
+                        <label class="flex items-center justify-between gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                            <span>Celebración y mimos al guardar guardia</span>
+                            <input type="checkbox" id="celebrateOnSaveInput" checked class="w-4 h-4 accent-rose-500 rounded">
+                        </label>
+                        <label class="flex items-center justify-between gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                            <span>Incluir detalle diario en reporte WhatsApp</span>
+                            <input type="checkbox" id="waDefaultDetailsInput" class="w-4 h-4 accent-rose-500 rounded">
+                        </label>
+                        <label class="flex items-center justify-between gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+                            <span>Incluir montos ($) en reporte WhatsApp</span>
+                            <input type="checkbox" id="waDefaultIncomeInput" class="w-4 h-4 accent-rose-500 rounded">
+                        </label>
+                        <div>
+                            <label for="defaultHoursPerShiftInput" class="block text-[11px] font-bold text-slate-600 mb-1">
+                                Horas por guardia predeterminadas
+                            </label>
+                            <input type="number" id="defaultHoursPerShiftInput" min="1" max="72" value="24"
+                                class="w-full px-3 py-2 rounded-xl bg-white border border-rose-200 text-xs font-bold">
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="saveAlertSettings()" class="w-full py-3 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white text-sm font-bold transition">
+                        Guardar perfil y ajustes
+                    </button>
+                </div>
+
+                <!-- TAB 3: LICENCIAS / VACACIONES -->
+                <div id="stab-vacaciones" class="settings-panel hidden space-y-4">
+                    <p class="text-xs text-slate-500">
+                        Cargá tus licencias, descansos o vacaciones para que la app sepa que estuviste libre y no te muestre alertas de inactividad.
+                    </p>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="vacStartInput" class="block text-[11px] font-bold text-slate-600 mb-1">Desde</label>
+                            <input type="date" id="vacStartInput" class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-rose-200 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label for="vacEndInput" class="block text-[11px] font-bold text-slate-600 mb-1">Hasta</label>
+                            <input type="date" id="vacEndInput" class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-rose-200 text-xs font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="vacReasonInput" class="block text-[11px] font-bold text-slate-600 mb-1">Motivo (opcional)</label>
+                        <input type="text" id="vacReasonInput" placeholder="Ej: Vacaciones de verano, congreso..."
+                            class="w-full px-3 py-2 rounded-xl bg-cream-100 border border-rose-200 text-xs font-semibold">
+                    </div>
+                    <button type="button" onclick="addVacationPeriod()" class="w-full py-2.5 rounded-2xl bg-lavender-600 hover:bg-lavender-700 text-white text-xs font-bold transition">
+                        Agregar licencia / descanso
+                    </button>
+
+                    <div id="vacationsList" class="space-y-2 pt-2">
+                        <!-- Renderizado dinámico -->
+                    </div>
+                </div>
+
+                <!-- TAB 4: LUGARES / INSTITUCIONES -->
+                <div id="stab-lugares" class="settings-panel hidden space-y-3">
+                    <p class="text-xs text-slate-500">
+                        Administrá tus lugares de trabajo (Hospitales, Sanatorios y Consultorios). Sanatorio Roca siempre permanece disponible.
+                    </p>
+                    <div id="manageInstitutionsList" class="space-y-2">
+                        <!-- Renderizado dinámico -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST / MENSAJE FLOTANTE INFERIOR (SIN ALERT()) -->
+    <div id="toastBanner" class="hidden fixed bottom-0 left-0 right-0 z-[60] px-4 py-3.5 bg-white/98 backdrop-blur-md text-slate-800 border-t-2 border-rose-200 shadow-[0_-10px_30px_rgba(244,63,94,0.14)] animate-pop">
+        <div class="max-w-xl mx-auto flex items-start gap-3">
+            <span id="toastIcon" class="text-2xl leading-none mt-0.5 shrink-0">💖</span>
+            <div class="min-w-0 flex-1">
+                <p id="toastMessage" class="text-sm sm:text-base font-extrabold text-slate-800 leading-snug"></p>
+                <p id="toastMimoLine" class="hidden text-xs sm:text-sm font-bold text-rose-600 bg-rose-50/90 px-3.5 py-2.5 rounded-2xl mt-2 leading-relaxed border border-rose-100"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEYS = {
+            STATE: 'guardias_luciana_pereyra_v1',
+            SESSION: 'guardias_luciana_session_v1',
+            DRIVE_TOKEN: 'guardias_luciana_drive_token_v1',
+            SNAPSHOTS: 'guardias_luciana_local_snapshots_v1',
+            SUNDAY_BACKUP: 'guardias_luciana_sunday_backup_v1'
+        };
+        const MAX_LOCAL_SNAPSHOTS = 8;
+
+        const DEFAULT_INSTITUTIONS = [
+            { id: 'inst-roca', name: 'Sanatorio Roca', type: 'Sanatorio' }
+        ];
+
+        const LOVE_NOTES = [
+            "Recordá hidratarte y tomarte un ratito para vos entre paciente y paciente ✨",
+            "Tu vocación y calidez hacen una diferencia enorme todos los días 💖",
+            "Incluso en los días largos, merecés un mimo y un buen descanso 🌸",
+            "¡Qué orgullo ver todo lo que construís y cuidás, Dra. Luciana! 🩺💫",
+            "Un matecito o un café tibio también son parte del cuidado personal ☕💕",
+            "Sos luz, paciencia y excelencia; no te olvides de cuidarte vos también 🌷",
+            "Cada guardia que hacés habla de tu corazón enorme y tu compromiso 💕"
+        ];
+
+        const SAVE_LOVE_MESSAGES = [
+            "¡Qué bien, Dra. Lu! No te olvides de descansar y mimarte un poquito 💖",
+            "¡Guardia anotada! Tu entrega y ternura hacen todo más lindo 🌸",
+            "¡Listo, corazón! Qué orgullo todo lo que cuidás y hacés ✨",
+            "¡Guardado con amor! Recordá respirar profundo y tomarte un agüita 💕"
+        ];
+
+        const MONTH_NAMES = [
+            'Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio',
+            'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'
+        ];
+
+        const DRIVE_FILE_NAME = 'guardias_dra_luciana_pereyra.json';
+        const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+        const CLIENT_ID_REGEX = /^[0-9]+-[a-zA-Z0-9_-]+\.apps\.googleusercontent\.com$/;
+
+        let state = {
+            institutions: [...DEFAULT_INSTITUTIONS],
+            shifts: [],
+            vacations: [],
+            settings: {
+                professionalName: 'Dra. Luciana Pereyra',
+                professionalSpecialty: '',
+                professionalLicense: '',
+                inactivityEnabled: true,
+                inactivityDays: 3,
+                dismissedInactivityDate: null,
+                googleClientId: '',
+                lastRateMode: 'shift',
+                lastShiftRate: 0,
+                lastHourlyRate: 0,
+                lastHoursPerShift: 24,
+                celebrateOnSave: true,
+                waIncludeDetails: false,
+                waIncludeIncome: false
+            },
+            ui: {
+                selectedYear: new Date().getFullYear(),
+                selectedMonth: new Date().getMonth(),
+                activeTab: 'registro',
+                rateSectionOpen: false,
+                selectedPlaceType: 'Hospital',
+                editingShiftId: null,
+                waScope: 'month'
+            }
+        };
+
+        let session = {
+            loggedIn: true,
+            mode: 'local',
+            email: null,
+            name: null
+        };
+
+        let driveAccessToken = null;
+        let tokenClient = null;
+        let driveSyncTimer = null;
+        let driveSyncInFlight = false;
+        let driveSyncPending = false;
+        let deferredInstallPrompt = null;
+
+        function setupProgressiveWebApp() {
+            const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+                <defs>
+                    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0%" stop-color="#ffe4e6"/>
+                        <stop offset="100%" stop-color="#f43f5e"/>
+                    </linearGradient>
+                </defs>
+                <rect width="512" height="512" rx="115" fill="url(#bg)"/>
+                <circle cx="256" cy="256" r="165" fill="#ffffff" fill-opacity="0.92"/>
+                <text x="256" y="295" font-size="185" text-anchor="middle" font-family="sans-serif">🩺</text>
+            </svg>`;
+            const iconDataUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgIcon)}`;
+
+            const appleIconEl = document.getElementById('pwaAppleIconLink');
+            const favIconEl = document.getElementById('pwaFaviconLink');
+            if (appleIconEl) appleIconEl.href = iconDataUrl;
+            if (favIconEl) favIconEl.href = iconDataUrl;
+
+            const manifestObj = {
+                name: 'Guardias · Dra. Luciana Pereyra',
+                short_name: 'Guardias Lu',
+                description: 'Registro de guardias médicas con respaldos locales y Google Drive.',
+                start_url: './',
+                scope: './',
+                display: 'standalone',
+                orientation: 'portrait',
+                background_color: '#fff5f7',
+                theme_color: '#f43f5e',
+                icons: [
+                    {
+                        src: iconDataUrl,
+                        sizes: '192x192 512x512',
+                        type: 'image/svg+xml',
+                        purpose: 'any maskable'
+                    }
+                ]
+            };
+
+            try {
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                const manifestUrl = URL.createObjectURL(manifestBlob);
+                const manifestLink = document.getElementById('pwaManifestLink');
+                if (manifestLink) manifestLink.href = manifestUrl;
+            } catch (e) {
+                console.warn('Manifest dinámico no disponible:', e);
+            }
+
+            if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+                const swCode = `
+                    const CACHE_NAME = 'guardias-lu-pwa-v1';
+                    self.addEventListener('install', (event) => {
+                        self.skipWaiting();
+                    });
+                    self.addEventListener('activate', (event) => {
+                        event.waitUntil(self.clients.claim());
+                    });
+                    self.addEventListener('fetch', (event) => {
+                        if (event.request.method !== 'GET') return;
+                        event.respondWith(
+                            fetch(event.request)
+                                .then((response) => {
+                                    const copy = response.clone();
+                                    caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)).catch(() => {});
+                                    return response;
+                                })
+                                .catch(() => caches.match(event.request))
+                        );
+                    });
+                `;
+                try {
+                    const swBlob = new Blob([swCode], { type: 'application/javascript' });
+                    const swUrl = URL.createObjectURL(swBlob);
+                    navigator.serviceWorker.register(swUrl).catch(() => {});
+                } catch (e) {
+                    console.warn('Service Worker opcional omitido:', e);
+                }
+            }
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredInstallPrompt = e;
+                const installBtn = document.getElementById('installPwaBtn');
+                if (installBtn) installBtn.classList.remove('hidden');
+            });
+
+            window.addEventListener('appinstalled', () => {
+                deferredInstallPrompt = null;
+                const installBtn = document.getElementById('installPwaBtn');
+                if (installBtn) installBtn.classList.add('hidden');
+                showToast('¡App instalada en tu pantalla de inicio! 📱💖', '🎉', 7000);
+            });
+        }
+
+        async function promptInstallPwa() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choice = await deferredInstallPrompt.userChoice;
+                if (choice && choice.outcome === 'accepted') {
+                    deferredInstallPrompt = null;
+                    const installBtn = document.getElementById('installPwaBtn');
+                    if (installBtn) installBtn.classList.add('hidden');
+                }
+                return;
+            }
+            const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+            if (isIOS) {
+                showToast('En Safari tocá Compartir (⬆️) y luego "Agregar a inicio" 📱💖', '📲', 8500);
+            } else {
+                showToast('Abrí el menú del navegador (⋮) y tocá "Instalar aplicación" o "Agregar a pantalla principal" 📱💖', '📲', 8500);
+            }
+        }
+
+        function normalizeInstitutionsWithRoca(list) {
+            const rocaDefault = { id: 'inst-roca', name: 'Sanatorio Roca', type: 'Sanatorio' };
+            const map = new Map();
+            map.set('sanatorio roca', rocaDefault);
+
+            (Array.isArray(list) ? list : []).forEach((inst, idx) => {
+                if (!inst || !inst.name) return;
+                const cleanName = String(inst.name).trim();
+                if (!cleanName) return;
+                const key = cleanName.toLowerCase();
+                if (key === 'sanatorio roca') {
+                    map.set(key, {
+                        id: inst.id || 'inst-roca',
+                        name: 'Sanatorio Roca',
+                        type: inst.type || 'Sanatorio'
+                    });
+                } else if (!map.has(key)) {
+                    map.set(key, {
+                        id: inst.id || `inst-${Date.now()}-${idx}`,
+                        name: cleanName,
+                        type: inst.type || 'Hospital'
+                    });
+                }
+            });
+
+            const rocaItem = map.get('sanatorio roca');
+            map.delete('sanatorio roca');
+            return [rocaItem, ...Array.from(map.values())];
+        }
+
+        function setOnlineSyncBadge(mode) {
+            const badge = document.getElementById('onlineSyncBadge');
+            if (!badge) return;
+            if (session.mode === 'google' && driveAccessToken) {
+                badge.classList.remove('hidden');
+                if (mode === 'syncing') {
+                    badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 animate-pulse';
+                    badge.textContent = '⚡ Subiendo online...';
+                } else {
+                    badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700';
+                    badge.textContent = '⚡ Online al día';
+                }
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function scheduleFastDriveSync(delayMs = 250) {
+            if (session.mode !== 'google' || !driveAccessToken) {
+                setOnlineSyncBadge('off');
+                return;
+            }
+            setOnlineSyncBadge('syncing');
+            clearTimeout(driveSyncTimer);
+            driveSyncTimer = setTimeout(() => {
+                syncToGoogleDrive(false);
+            }, delayMs);
+        }
+
+        function formatCurrency(num) {
+            const n = Number(num) || 0;
+            return new Intl.NumberFormat('es-AR', {
+                style: 'currency',
+                currency: 'ARS',
+                maximumFractionDigits: 0
+            }).format(n);
+        }
+
+        function formatShiftCount(n) {
+            const val = Number(n) || 0;
+            const clean = Number.isInteger(val) ? val : parseFloat(val.toFixed(2));
+            return `${clean} ${clean === 1 ? 'guardia' : 'guardias'}`;
+        }
+
+        function getTodayISO() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function buildBackupPayloadObject() {
+            return {
+                exportedAt: new Date().toISOString(),
+                backupFolderName: `BU guardias ${getTodayISO()}`,
+                owner: state.settings.professionalName || 'Dra. Luciana Pereyra',
+                specialty: state.settings.professionalSpecialty || '',
+                license: state.settings.professionalLicense || '',
+                institutions: state.institutions,
+                shifts: state.shifts,
+                vacations: state.vacations,
+                settings: { ...state.settings }
+            };
+        }
+
+        function getLocalSnapshots() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEYS.SNAPSHOTS);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function createLocalSnapshot(reason = 'auto') {
+            try {
+                const snaps = getLocalSnapshots();
+                const snap = {
+                    id: `snap-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    savedAt: new Date().toISOString(),
+                    reason,
+                    shiftsCount: state.shifts.length,
+                    data: buildBackupPayloadObject()
+                };
+                const next = [snap, ...snaps].slice(0, MAX_LOCAL_SNAPSHOTS);
+                localStorage.setItem(STORAGE_KEYS.SNAPSHOTS, JSON.stringify(next));
+                renderLocalSnapshotsList();
+            } catch (e) {
+                console.warn('No se pudo guardar instantánea local:', e);
+            }
+        }
+
+        function renderLocalSnapshotsList() {
+            const container = document.getElementById('localSnapshotsList');
+            if (!container) return;
+            const snaps = getLocalSnapshots();
+            if (!snaps.length) {
+                container.innerHTML = `<p class="text-[11px] text-slate-400 italic">Aún no hay puntos de recuperación locales guardados.</p>`;
+                return;
+            }
+            container.innerHTML = snaps.map(s => {
+                const dt = new Date(s.savedAt);
+                const when = `${String(dt.getDate()).padStart(2, '0')}/${String(dt.getMonth() + 1).padStart(2, '0')} ${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+                const totalGuardias = Array.isArray(s.data?.shifts)
+                    ? s.data.shifts.reduce((acc, item) => acc + (parseFloat(item.amount) || 0), 0)
+                    : 0;
+                return `
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl bg-white border border-sage-100 text-[11px]">
+                        <div class="min-w-0">
+                            <p class="font-bold text-slate-700 truncate">${when} · ${formatShiftCount(totalGuardias)}</p>
+                            <p class="text-[10px] text-slate-400 truncate">${escapeHTML(s.reason || 'respaldo')}</p>
+                        </div>
+                        <button type="button" onclick="restoreLocalSnapshot('${s.id}')"
+                            class="px-2.5 py-1 rounded-lg bg-sage-50 hover:bg-sage-100 text-sage-600 font-extrabold shrink-0 transition">
+                            Sumar copia
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function mergeBackupWithoutDeleting(data, showNotification = true) {
+            if (!data || typeof data !== 'object') return false;
+            try {
+                const importedShifts = Array.isArray(data.shifts) ? data.shifts : [];
+                const importedInstitutions = Array.isArray(data.institutions) ? data.institutions : [];
+                const importedVacations = Array.isArray(data.vacations) ? data.vacations : [];
+
+                const shiftMap = new Map();
+                (state.shifts || []).forEach((s, idx) => {
+                    const key = s.id || `local-s-${idx}-${s.startDate}-${s.institution}-${s.amount}`;
+                    shiftMap.set(key, s);
+                });
+                importedShifts.forEach((s, idx) => {
+                    if (!s || typeof s !== 'object') return;
+                    const normalized = {
+                        ...s,
+                        id: s.id || `imp-shift-${Date.now()}-${idx}-${Math.random().toString(36).slice(2, 6)}`
+                    };
+                    if (!normalized.year && normalized.startDate) {
+                        const [yStr, mStr] = String(normalized.startDate).split('-');
+                        normalized.year = parseInt(yStr, 10) || state.ui.selectedYear;
+                        normalized.monthIndex = (parseInt(mStr, 10) || 1) - 1;
+                    }
+                    shiftMap.set(normalized.id, normalized);
+                });
+                state.shifts = Array.from(shiftMap.values());
+
+                const mergedInstList = [...(state.institutions || []), ...importedInstitutions];
+                state.institutions = normalizeInstitutionsWithRoca(mergedInstList);
+
+                const vacMap = new Map();
+                (state.vacations || []).forEach((v, idx) => {
+                    const key = v.id || `local-v-${idx}-${v.startDate}-${v.endDate}`;
+                    vacMap.set(key, v);
+                });
+                importedVacations.forEach((v, idx) => {
+                    if (!v || !v.startDate || !v.endDate) return;
+                    const key = v.id || `imp-vac-${Date.now()}-${idx}`;
+                    vacMap.set(key, { ...v, id: key });
+                });
+                state.vacations = Array.from(vacMap.values());
+
+                if (data.settings && typeof data.settings === 'object') {
+                    const mergedSettings = {
+                        ...state.settings,
+                        ...data.settings,
+                        professionalName: data.settings.professionalName || state.settings.professionalName,
+                        professionalSpecialty: data.settings.professionalSpecialty !== undefined ? data.settings.professionalSpecialty : state.settings.professionalSpecialty,
+                        professionalLicense: data.settings.professionalLicense !== undefined ? data.settings.professionalLicense : state.settings.professionalLicense
+                    };
+                    state.settings = mergedSettings;
+                    const rateAmtEl = document.getElementById('rateAmountInput');
+                    const hourRateEl = document.getElementById('hourlyRateInput');
+                    const hps1El = document.getElementById('hoursPerShiftInput');
+                    const hps2El = document.getElementById('hoursPerShiftForHourlyInput');
+                    if (rateAmtEl && state.settings.lastShiftRate) rateAmtEl.value = state.settings.lastShiftRate;
+                    if (hourRateEl && state.settings.lastHourlyRate) hourRateEl.value = state.settings.lastHourlyRate;
+                    if (hps1El && state.settings.lastHoursPerShift) hps1El.value = state.settings.lastHoursPerShift;
+                    if (hps2El && state.settings.lastHoursPerShift) hps2El.value = state.settings.lastHoursPerShift;
+                    applyRateSectionVisibility();
+                }
+
+                saveToStorage(true);
+                renderAll();
+                populateSettingsModal();
+                if (showNotification) {
+                    showToast('Copia incorporada sin borrar tus datos anteriores 🛡️💖', '📥', 7500);
+                }
+                return true;
+            } catch (err) {
+                console.error('Error al fusionar copia:', err);
+                return false;
+            }
+        }
+
+        function restoreLocalSnapshot(snapshotId) {
+            const snaps = getLocalSnapshots();
+            const target = snaps.find(s => s.id === snapshotId);
+            if (!target || !target.data) {
+                showToast('No se encontró esa copia local.', '⚠️');
+                return;
+            }
+            mergeBackupWithoutDeleting(target.data, true);
+        }
+
+        function importBackupJsonFile(event) {
+            const inputEl = event?.target;
+            const file = inputEl?.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                try {
+                    const rawText = String(reader.result || '').replace(/^\uFEFF/, '').trim();
+                    const parsed = JSON.parse(rawText);
+                    const hasShifts = Array.isArray(parsed.shifts);
+                    const hasInstitutions = Array.isArray(parsed.institutions);
+                    const hasVacations = Array.isArray(parsed.vacations);
+                    if (!hasShifts && !hasInstitutions && !hasVacations) {
+                        showToast('El archivo no contiene datos válidos de guardias.', '⚠️', 7000);
+                        return;
+                    }
+                    createLocalSnapshot('antes_de_subir_copia');
+                    mergeBackupWithoutDeleting(parsed, true);
+                } catch (err) {
+                    console.error('Error al subir copia desde dispositivo:', err);
+                    showToast('No se pudo leer el archivo de copia seleccionado.', '⚠️', 7000);
+                } finally {
+                    if (inputEl) inputEl.value = '';
+                }
+            };
+            reader.onerror = () => {
+                showToast('Error al abrir el archivo desde el dispositivo.', '⚠️', 7000);
+                if (inputEl) inputEl.value = '';
+            };
+            reader.readAsText(file);
+        }
+
+        async function runSundayAutomaticBackupIfNeeded() {
+            const now = new Date();
+            if (now.getDay() !== 0) return;
+            const todayISO = getTodayISO();
+            const lastSundayBackup = localStorage.getItem(STORAGE_KEYS.SUNDAY_BACKUP);
+            if (lastSundayBackup === todayISO) return;
+
+            createLocalSnapshot(`domingo_automatico_${todayISO}`);
+            const jsonText = JSON.stringify(buildBackupPayloadObject(), null, 2);
+            const fileName = `BU guardias ${todayISO}.json`;
+            try {
+                const blob = new Blob([jsonText], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                a.click();
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                console.warn('Descarga automática de domingo no disponible:', e);
+            }
+            localStorage.setItem(STORAGE_KEYS.SUNDAY_BACKUP, todayISO);
+            showToast(`Copia local de domingo generada: ${fileName} 🗓️💖`, '💾', 7500);
+        }
+
+        function showToast(message, icon = '💖', durationMs = 7000, mimoText = '') {
+            const banner = document.getElementById('toastBanner');
+            if (!banner) return;
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMessage').textContent = message;
+            const mimoLine = document.getElementById('toastMimoLine');
+            if (mimoLine) {
+                if (mimoText) {
+                    mimoLine.textContent = `💌 ${mimoText}`;
+                    mimoLine.classList.remove('hidden');
+                } else {
+                    mimoLine.textContent = '';
+                    mimoLine.classList.add('hidden');
+                }
+            }
+            banner.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, durationMs);
+        }
+
+        function launchConfetti() {
+            if (state.settings.celebrateOnSave === false) return;
+            const colors = ['#f43f5e', '#fb7185', '#8b5cf6', '#a78bfa', '#5c9473', '#fbbf24'];
+            for (let i = 0; i < 24; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece rounded-xs';
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.width = `${6 + Math.random() * 7}px`;
+                piece.style.height = `${8 + Math.random() * 8}px`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = `${1.4 + Math.random() * 1.4}s`;
+                piece.style.animationDelay = `${Math.random() * 0.25}s`;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3200);
+            }
+        }
+
+        function buildWhatsAppReportText(scope = 'month', includeDetails = false, includeIncome = false) {
+            const year = state.ui.selectedYear;
+            const month = state.ui.selectedMonth;
+            const targetShifts = (scope === 'year'
+                ? state.shifts.filter(s => s.year === year)
+                : state.shifts.filter(s => s.year === year && s.monthIndex === month)
+            ).sort((a, b) => a.startDate.localeCompare(b.startDate));
+
+            const titlePeriod = scope === 'year'
+                ? `Año ${year}`
+                : `${MONTH_NAMES[month]} ${year}`;
+
+            const totalShifts = targetShifts.reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
+            const hourlyModeShifts = targetShifts.filter(s => s.rateMode === 'hour');
+            const totalHourlyModeHours = hourlyModeShifts.reduce(
+                (acc, s) => acc + (parseFloat(s.totalHours) || ((parseFloat(s.amount) || 0) * (parseFloat(s.hoursPerShift) || 24))),
+                0
+            );
+            const totalIncome = targetShifts.reduce((acc, s) => acc + (parseFloat(s.estimatedIncome) || 0), 0);
+
+            const byInst = {};
+            targetShifts.forEach(s => {
+                if (!byInst[s.institution]) {
+                    byInst[s.institution] = { count: 0, income: 0 };
+                }
+                byInst[s.institution].count += parseFloat(s.amount) || 0;
+                byInst[s.institution].income += parseFloat(s.estimatedIncome) || 0;
+            });
+
+            const profName = (state.settings.professionalName || 'Dra. Luciana Pereyra').trim();
+            const profSpecialty = (state.settings.professionalSpecialty || '').trim();
+            const profLicense = (state.settings.professionalLicense || '').trim();
+            const profMetaParts = [];
+            if (profSpecialty) profMetaParts.push(profSpecialty);
+            if (profLicense) profMetaParts.push(`Mat. ${profLicense}`);
+            const profHeader = profMetaParts.length > 0
+                ? `🩺 *Reporte de Guardias · ${profName}* (${profMetaParts.join(' · ')})`
+                : `🩺 *Reporte de Guardias · ${profName}*`;
+
+            const totalLine = hourlyModeShifts.length > 0
+                ? `📊 *Total:* ${formatShiftCount(totalShifts)} (${totalHourlyModeHours} hs cargadas por hora)`
+                : `📊 *Total:* ${formatShiftCount(totalShifts)}`;
+
+            const lines = [
+                profHeader,
+                `📅 *Período:* ${titlePeriod}`,
+                totalLine
+            ];
+
+            if (includeIncome && totalIncome > 0) {
+                lines.push(`💰 *Ingreso estimado:* ${formatCurrency(totalIncome)}`);
+            }
+
+            const instEntries = Object.entries(byInst).sort((a, b) => b[1].count - a[1].count);
+            if (instEntries.length > 0) {
+                lines.push('', `🏥 *Por institución:*`);
+                instEntries.forEach(([instName, info]) => {
+                    const incomePart = includeIncome && info.income > 0 ? ` — ${formatCurrency(info.income)}` : '';
+                    lines.push(`• ${instName}: ${formatShiftCount(info.count)}${incomePart}`);
+                });
+            }
+
+            if (includeDetails && targetShifts.length > 0) {
+                lines.push('', `🗓️ *Detalle:*`);
+                targetShifts.forEach(s => {
+                    const notePart = s.note ? ` (${s.note})` : '';
+                    const incPart = includeIncome && s.estimatedIncome > 0 ? ` — ${formatCurrency(s.estimatedIncome)}` : '';
+                    const hoursPart = s.rateMode === 'hour' ? ` · ${parseFloat(s.totalHours) || ((parseFloat(s.amount) || 0) * (parseFloat(s.hoursPerShift) || 24))} hs` : '';
+                    lines.push(`• ${formatDateDisplay(s.startDate)} · ${s.institution}: ${formatShiftCount(s.amount)}${hoursPart}${notePart}${incPart}`);
+                });
+            }
+
+            if (targetShifts.length === 0) {
+                lines.push('', `Sin guardias cargadas en este período.`);
+            }
+
+            return lines.join('\n');
+        }
+
+        function openWhatsAppReportModal() {
+            state.ui.waScope = state.ui.activeTab === 'anual' ? 'year' : 'month';
+            document.getElementById('waIncludeDetailsInput').checked = !!state.settings.waIncludeDetails;
+            document.getElementById('waIncludeIncomeInput').checked = !!state.settings.waIncludeIncome;
+            setWhatsAppReportScope(state.ui.waScope);
+            openModal('modalWhatsApp');
+        }
+
+        function setWhatsAppReportScope(scope) {
+            state.ui.waScope = scope;
+            const monthBtn = document.getElementById('waScopeMonthBtn');
+            const yearBtn = document.getElementById('waScopeYearBtn');
+            if (scope === 'year') {
+                yearBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 transition';
+                monthBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border bg-white text-slate-600 border-emerald-200 transition';
+            } else {
+                monthBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border bg-emerald-600 text-white border-emerald-600 transition';
+                yearBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border bg-white text-slate-600 border-emerald-200 transition';
+            }
+            refreshWhatsAppReportText();
+        }
+
+        function refreshWhatsAppReportText() {
+            const includeDetails = !!document.getElementById('waIncludeDetailsInput')?.checked;
+            const includeIncome = !!document.getElementById('waIncludeIncomeInput')?.checked;
+            const textArea = document.getElementById('whatsappReportText');
+            if (textArea) {
+                textArea.value = buildWhatsAppReportText(state.ui.waScope || 'month', includeDetails, includeIncome);
+            }
+        }
+
+        async function copyWhatsAppReportText() {
+            const textArea = document.getElementById('whatsappReportText');
+            const content = textArea ? textArea.value : '';
+            if (!content.trim()) return;
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(content);
+                } else {
+                    textArea.select();
+                    document.execCommand('copy');
+                }
+                showToast('Reporte copiado listo para pegar en WhatsApp 💚', '📋', 6500);
+            } catch (e) {
+                showToast('Seleccioná y copiá el texto del cuadro.', '💡', 6500);
+            }
+        }
+
+        function sendWhatsAppReportDirect() {
+            const textArea = document.getElementById('whatsappReportText');
+            const content = textArea ? textArea.value.trim() : '';
+            if (!content) return;
+            const url = `https://wa.me/?text=${encodeURIComponent(content)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function loadFromStorage() {
+            try {
+                const savedSession = localStorage.getItem(STORAGE_KEYS.SESSION);
+                if (savedSession) {
+                    const parsedSession = JSON.parse(savedSession);
+                    session = { ...session, ...parsedSession };
+                }
+
+                const savedToken = localStorage.getItem(STORAGE_KEYS.DRIVE_TOKEN);
+                if (savedToken) {
+                    driveAccessToken = savedToken;
+                }
+
+                const raw = localStorage.getItem(STORAGE_KEYS.STATE);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    const hasLegacyDefaults = Array.isArray(parsed.institutions) &&
+                        parsed.institutions.length === 4 &&
+                        parsed.institutions.some(i => i.name === 'Hospital Padilla') &&
+                        parsed.institutions.some(i => i.name === 'Sanatorio del Parque');
+
+                    state = {
+                        ...state,
+                        ...parsed,
+                        institutions: normalizeInstitutionsWithRoca(hasLegacyDefaults ? DEFAULT_INSTITUTIONS : parsed.institutions),
+                        shifts: Array.isArray(parsed.shifts) ? parsed.shifts : [],
+                        vacations: Array.isArray(parsed.vacations) ? parsed.vacations : [],
+                        settings: { ...state.settings, ...(parsed.settings || {}) },
+                        ui: { ...state.ui, ...(parsed.ui || {}) }
+                    };
+                } else {
+                    state.institutions = normalizeInstitutionsWithRoca(DEFAULT_INSTITUTIONS);
+                }
+            } catch (err) {
+                console.error('Error cargando datos locales:', err);
+                state.institutions = normalizeInstitutionsWithRoca(DEFAULT_INSTITUTIONS);
+            }
+        }
+
+        function saveToStorage(syncDrive = true) {
+            try {
+                state.institutions = normalizeInstitutionsWithRoca(state.institutions);
+                localStorage.setItem(STORAGE_KEYS.STATE, JSON.stringify(state));
+                localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session));
+                createLocalSnapshot('guardado_automatico');
+                if (syncDrive && session.mode === 'google' && driveAccessToken) {
+                    scheduleFastDriveSync(200);
+                } else {
+                    setOnlineSyncBadge('off');
+                }
+            } catch (err) {
+                console.error('Error guardando datos locales:', err);
+                showToast('No se pudo guardar en el almacenamiento local.', '⚠️');
+            }
+        }
+
+        function applySessionUI() {
+            const loginScreen = document.getElementById('loginScreen');
+            const mainApp = document.getElementById('mainApp');
+            const dot = document.getElementById('driveStatusDot');
+            const text = document.getElementById('driveStatusText');
+
+            if (!session.loggedIn) {
+                loginScreen.classList.remove('hidden');
+                mainApp.classList.add('hidden');
+                document.getElementById('loginGoogleClientId').value = sanitizeClientIdValue(state.settings.googleClientId);
+                return;
+            }
+
+            loginScreen.classList.add('hidden');
+            mainApp.classList.remove('hidden');
+
+            if (session.mode === 'google' && driveAccessToken) {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+                text.textContent = session.email ? `Drive · ${session.email}` : 'Google Drive conectado';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+                text.textContent = 'Modo Local · Respaldo activo';
+            }
+        }
+
+        function enterLocalSession() {
+            const inputCid = document.getElementById('loginGoogleClientId')?.value.trim() || '';
+            if (inputCid && CLIENT_ID_REGEX.test(inputCid)) {
+                state.settings.googleClientId = inputCid;
+            }
+            session = {
+                loggedIn: true,
+                mode: 'local',
+                email: null,
+                name: state.settings.professionalName || 'Dra. Luciana Pereyra'
+            };
+            saveToStorage(false);
+            applySessionUI();
+            renderAll();
+            showToast(`¡Bienvenida, ${state.settings.professionalName || 'Dra. Luciana Pereyra'}! 💖`);
+        }
+
+        function logoutSession() {
+            session.loggedIn = false;
+            saveToStorage(false);
+            closeModal('modalSettings');
+            applySessionUI();
+            showToast('Sesión cerrada. Tus datos siguen guardados.', '🌸');
+        }
+
+        function sanitizeClientIdValue(rawValue) {
+            const val = String(rawValue || '').trim();
+            if (!val) return '';
+            if (val.includes('@')) return '';
+            return val;
+        }
+
+        function connectGoogleDrive() {
+            const settingsInput = document.getElementById('settingsGoogleClientId');
+            const loginInput = document.getElementById('loginGoogleClientId');
+
+            const rawSettings = settingsInput?.value || '';
+            const rawLogin = loginInput?.value || '';
+
+            if (rawSettings.includes('@') && settingsInput) settingsInput.value = '';
+            if (rawLogin.includes('@') && loginInput) loginInput.value = '';
+            if (typeof state.settings.googleClientId === 'string' && state.settings.googleClientId.includes('@')) {
+                state.settings.googleClientId = '';
+                saveToStorage(false);
+            }
+
+            const clientId = sanitizeClientIdValue(rawSettings) || sanitizeClientIdValue(rawLogin) || sanitizeClientIdValue(state.settings.googleClientId);
+
+            if (!clientId) {
+                showToast('Ingresá un Client ID válido o cargá guardias en este dispositivo.', '💡');
+                return;
+            }
+
+            if (!CLIENT_ID_REGEX.test(clientId)) {
+                showToast('El Client ID debe terminar en .apps.googleusercontent.com para evitar Error 401.', '⚠️');
+                return;
+            }
+
+            if (!window.google || !google.accounts || !google.accounts.oauth2) {
+                showToast('El servicio de Google aún está cargando. Reintentá en un instante.', '⏳');
+                return;
+            }
+
+            state.settings.googleClientId = clientId;
+            saveToStorage(false);
+
+            try {
+                tokenClient = google.accounts.oauth2.initTokenClient({
+                    client_id: clientId,
+                    scope: `${DRIVE_SCOPE} openid email profile`,
+                    callback: async (resp) => {
+                        if (resp && resp.access_token) {
+                            driveAccessToken = resp.access_token;
+                            localStorage.setItem(STORAGE_KEYS.DRIVE_TOKEN, driveAccessToken);
+                            session.loggedIn = true;
+                            session.mode = 'google';
+
+                            await fetchGoogleProfile();
+                            await loadFromGoogleDrive(false);
+                            await syncToGoogleDrive(false);
+
+                            saveToStorage(false);
+                            applySessionUI();
+                            renderAll();
+                            showToast('¡Guardias actualizadas y sincronizadas con Google Drive! ☁️💖');
+                        } else {
+                            showToast('No se completó la autorización de Google.', '⚠️');
+                        }
+                    }
+                });
+                tokenClient.requestAccessToken({ prompt: 'consent' });
+            } catch (err) {
+                console.error('Error iniciando OAuth Google:', err);
+                showToast('Revisá la configuración en Google Cloud o continuá en modo local.', '⚠️');
+            }
+        }
+
+        async function fetchGoogleProfile() {
+            if (!driveAccessToken) return;
+            try {
+                const res = await fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
+                    headers: { Authorization: `Bearer ${driveAccessToken}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    session.email = data.email || null;
+                    session.name = data.name || 'Dra. Luciana Pereyra';
+                }
+            } catch (e) {
+                console.warn('No se pudo obtener perfil de Google:', e);
+            }
+        }
+
+        async function findDriveBackupFileId() {
+            const q = encodeURIComponent(`name='${DRIVE_FILE_NAME}' and trashed=false`);
+            const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name,modifiedTime)`, {
+                headers: { Authorization: `Bearer ${driveAccessToken}` }
+            });
+            if (!res.ok) throw new Error('Error buscando archivo en Drive');
+            const data = await res.json();
+            return data.files && data.files.length ? data.files[0].id : null;
+        }
+
+        async function syncToGoogleDrive(notifyUser = true) {
+            if (!driveAccessToken) {
+                setOnlineSyncBadge('off');
+                if (notifyUser) showToast('Conectá tu cuenta de Google Drive primero.', '☁️', 7000);
+                return;
+            }
+            if (driveSyncInFlight) {
+                driveSyncPending = true;
+                return;
+            }
+            driveSyncInFlight = true;
+            setOnlineSyncBadge('syncing');
+            try {
+                const existingId = await findDriveBackupFileId();
+                const payload = JSON.stringify(buildBackupPayloadObject(), null, 2);
+
+                const metadata = {
+                    name: DRIVE_FILE_NAME,
+                    mimeType: 'application/json'
+                };
+
+                const formData = new FormData();
+                formData.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+                formData.append('file', new Blob([payload], { type: 'application/json' }));
+
+                const url = existingId
+                    ? `https://www.googleapis.com/upload/drive/v3/files/${existingId}?uploadType=multipart`
+                    : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+                const method = existingId ? 'PATCH' : 'POST';
+
+                const uploadRes = await fetch(url, {
+                    method,
+                    headers: { Authorization: `Bearer ${driveAccessToken}` },
+                    body: formData
+                });
+
+                if (!uploadRes.ok) throw new Error('Error subiendo archivo a Drive');
+                setOnlineSyncBadge('synced');
+                if (notifyUser) showToast('Respaldo subido a Google Drive ☁️💖', '☁️', 7000);
+            } catch (err) {
+                console.error('Error sincronizando con Drive:', err);
+                setOnlineSyncBadge('off');
+                if (notifyUser) showToast('No se pudo subir a Drive. Verificá la sesión.', '⚠️', 7000);
+            } finally {
+                driveSyncInFlight = false;
+                if (driveSyncPending) {
+                    driveSyncPending = false;
+                    scheduleFastDriveSync(150);
+                }
+            }
+        }
+
+        async function loadFromGoogleDrive(notifyUser = true) {
+            if (!driveAccessToken) {
+                if (notifyUser) showToast('Conectá tu cuenta de Google Drive primero.', '☁️');
+                return;
+            }
+            try {
+                const fileId = await findDriveBackupFileId();
+                if (!fileId) {
+                    if (notifyUser) showToast('Todavía no hay un archivo guardado en Drive.', 'ℹ️');
+                    return;
+                }
+                const res = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
+                    headers: { Authorization: `Bearer ${driveAccessToken}` }
+                });
+                if (!res.ok) throw new Error('Error descargando respaldo');
+                const data = await res.json();
+                mergeBackupWithoutDeleting(data, false);
+                if (notifyUser) showToast('Datos sincronizados desde Google Drive ✨');
+            } catch (err) {
+                console.error('Error descargando desde Drive:', err);
+                if (notifyUser) showToast('No se pudieron descargar los datos de Drive.', '⚠️');
+            }
+        }
+
+        async function exportBackupJson() {
+            const todayISO = getTodayISO();
+            const suggestedName = `BU guardias ${todayISO}.json`;
+            const jsonText = JSON.stringify(buildBackupPayloadObject(), null, 2);
+
+            createLocalSnapshot(`exportacion_${todayISO}`);
+
+            if (typeof window.showSaveFilePicker === 'function') {
+                try {
+                    const fileHandle = await window.showSaveFilePicker({
+                        suggestedName,
+                        types: [{
+                            description: 'Archivo de respaldo JSON',
+                            accept: { 'application/json': ['.json'] }
+                        }]
+                    });
+                    const writable = await fileHandle.createWritable();
+                    await writable.write(jsonText);
+                    await writable.close();
+                    showToast(`Copia guardada como "${fileHandle.name || suggestedName}" 💾💖`, '💾', 7500);
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') {
+                        showToast('Guardado cancelado.', 'ℹ️', 5000);
+                        return;
+                    }
+                }
+            }
+
+            const blob = new Blob([jsonText], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = suggestedName;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`Copia descargada como "${suggestedName}" 💾`, '💾', 7500);
+        }
+
+        function renderGreetingAndLoveNote() {
+            const profName = (state.settings.professionalName || 'Dra. Luciana Pereyra').trim();
+            const profSpecialty = (state.settings.professionalSpecialty || '').trim();
+            const profLicense = (state.settings.professionalLicense || '').trim();
+
+            const headerSub = document.getElementById('headerSubtitle');
+            if (headerSub) {
+                headerSub.textContent = `Hecho especialmente para vos, ${profName} 💖`;
+            }
+
+            const profLine = document.getElementById('professionalBadgeLine');
+            if (profLine) {
+                const parts = [];
+                if (profSpecialty) parts.push(`🩺 ${profSpecialty}`);
+                if (profLicense) parts.push(`Mat. ${profLicense}`);
+                if (parts.length > 0) {
+                    profLine.textContent = parts.join(' · ');
+                    profLine.classList.remove('hidden');
+                } else {
+                    profLine.textContent = '';
+                    profLine.classList.add('hidden');
+                }
+            }
+
+            const hour = new Date().getHours();
+            let saludo = '¡Hola';
+            let emoji = '🌸';
+            if (hour >= 5 && hour < 12) {
+                saludo = '¡Buen día';
+                emoji = '☀️';
+            } else if (hour >= 12 && hour < 20) {
+                saludo = '¡Buenas tardes';
+                emoji = '🌷';
+            } else {
+                saludo = '¡Buenas noches';
+                emoji = '🌙';
+            }
+            document.getElementById('dynamicGreeting').textContent = `${saludo} ${profName}! ${emoji}`;
+        }
+
+        function isDateCoveredByVacation(dateStr) {
+            return state.vacations.some(v => dateStr >= v.startDate && dateStr <= v.endDate);
+        }
+
+        function checkInactivityAlert() {
+            const banner = document.getElementById('inactivityBanner');
+            const badgeDot = document.getElementById('alertBadgeDot');
+            const today = getTodayISO();
+
+            if (!state.settings.inactivityEnabled || state.settings.dismissedInactivityDate === today || isDateCoveredByVacation(today)) {
+                banner.classList.add('hidden');
+                badgeDot.classList.add('hidden');
+                return;
+            }
+
+            const threshold = Number(state.settings.inactivityDays || 3);
+            let daysSinceLast = threshold;
+
+            if (state.shifts.length > 0) {
+                const sorted = [...state.shifts].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+                const diffMs = Date.now() - new Date(sorted[0].createdAt).getTime();
+                daysSinceLast = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+            }
+
+            if (daysSinceLast >= threshold) {
+                document.getElementById('inactivityText').textContent =
+                    `¡Hola ${state.settings.professionalName || 'Dra. Lu'}! Hace ${daysSinceLast} ${daysSinceLast === 1 ? 'día' : 'días'} que no anotás guardias.`;
+                banner.classList.remove('hidden');
+                badgeDot.classList.remove('hidden');
+            } else {
+                banner.classList.add('hidden');
+                badgeDot.classList.add('hidden');
+            }
+        }
+
+        function dismissInactivityToday() {
+            state.settings.dismissedInactivityDate = getTodayISO();
+            saveToStorage();
+            checkInactivityAlert();
+            showToast('¡A disfrutar el descanso! ✨');
+        }
+
+        function getPlaceIcon(type) {
+            if (type === 'Hospital') return '🏥';
+            if (type === 'Sanatorio') return '🏨';
+            return '🩺';
+        }
+
+        function renderInstitutions() {
+            state.institutions = normalizeInstitutionsWithRoca(state.institutions);
+            const container = document.getElementById('institutionsList');
+            const hiddenInput = document.getElementById('selectedInstitution');
+
+            const defaultRoca = state.institutions.find(i => i.name.toLowerCase() === 'sanatorio roca') || state.institutions[0];
+            if (defaultRoca && (!hiddenInput.value || !state.institutions.some(i => i.name === hiddenInput.value))) {
+                hiddenInput.value = defaultRoca.name;
+            }
+
+            const currentVal = hiddenInput.value;
+
+            container.innerHTML = state.institutions.map(inst => {
+                const active = inst.name === currentVal;
+                return `
+                    <button type="button" onclick="selectInstitution('${escapeAttr(inst.name)}')"
+                        class="px-3.5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border-2 transition flex items-center gap-1.5 active:scale-95 ${
+                            active
+                                ? 'bg-rose-500 text-white border-rose-500 shadow-md shadow-rose-200/70'
+                                : 'bg-cream-50 text-slate-700 border-rose-100 hover:border-rose-300 hover:bg-rose-50/40'
+                        }">
+                        <span>${getPlaceIcon(inst.type)}</span>
+                        <span>${escapeHTML(inst.name)}</span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectInstitution(name) {
+            document.getElementById('selectedInstitution').value = name;
+            renderInstitutions();
+        }
+
+        function toggleNewInstitutionBox() {
+            const box = document.getElementById('newInstitutionBox');
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('newInstitutionName').focus();
+            }
+        }
+
+        function selectPlaceType(type) {
+            state.ui.selectedPlaceType = type;
+            document.getElementById('newInstitutionType').value = type;
+            document.querySelectorAll('.place-type-btn').forEach(btn => {
+                const isSelected = btn.dataset.placeType === type;
+                btn.className = `place-type-btn py-2 px-2 rounded-xl text-xs font-bold border border-rose-200 transition ${
+                    isSelected
+                        ? 'bg-rose-500 text-white shadow-2xs'
+                        : 'bg-white text-slate-600 hover:bg-rose-50'
+                }`;
+            });
+        }
+
+        function addNewInstitution() {
+            const nameInput = document.getElementById('newInstitutionName');
+            const name = nameInput.value.trim();
+            const type = document.getElementById('newInstitutionType').value || 'Hospital';
+
+            if (!name) {
+                showToast('Escribí el nombre del lugar.', '💡');
+                return;
+            }
+
+            const exists = state.institutions.some(i => i.name.toLowerCase() === name.toLowerCase());
+            if (!exists) {
+                state.institutions.push({
+                    id: `inst-${Date.now()}`,
+                    name,
+                    type
+                });
+                state.institutions = normalizeInstitutionsWithRoca(state.institutions);
+                saveToStorage();
+            }
+
+            document.getElementById('selectedInstitution').value = name;
+            nameInput.value = '';
+            document.getElementById('newInstitutionBox').classList.add('hidden');
+            renderInstitutions();
+            renderManageInstitutions();
+            showToast(`"${name}" agregado como ${type} 💖`);
+        }
+
+        function selectShiftAmount(amount) {
+            document.getElementById('selectedAmount').value = amount;
+            document.getElementById('customAmountInput').value = '';
+            highlightAmountButtons(amount);
+            updateEstimatedPreview();
+        }
+
+        function handleCustomAmount(val) {
+            const num = parseFloat(val);
+            if (!isNaN(num) && num > 0) {
+                document.getElementById('selectedAmount').value = num;
+            } else {
+                document.getElementById('selectedAmount').value = '';
+            }
+            highlightAmountButtons(null);
+            updateEstimatedPreview();
+        }
+
+        function highlightAmountButtons(activeVal) {
+            document.querySelectorAll('.amount-btn').forEach(btn => {
+                const v = parseFloat(btn.dataset.amount);
+                const selected = activeVal !== null && v === Number(activeVal);
+                btn.className = `amount-btn py-3 rounded-2xl border-2 font-display font-bold text-base transition active:scale-95 ${
+                    selected
+                        ? 'bg-rose-500 text-white border-rose-500 shadow-md shadow-rose-200/80'
+                        : 'bg-cream-50 text-slate-700 border-rose-100 hover:border-rose-300'
+                }`;
+                btn.style.backgroundColor = selected ? '#f43f5e' : '#fefcfb';
+                btn.style.color = selected ? '#ffffff' : '#334155';
+                btn.style.borderColor = selected ? '#f43f5e' : '#ffe4e6';
+            });
+        }
+
+        function toggleRateSection() {
+            state.ui.rateSectionOpen = !state.ui.rateSectionOpen;
+            applyRateSectionVisibility();
+        }
+
+        function applyRateSectionVisibility() {
+            const body = document.getElementById('rateSectionBody');
+            const chevron = document.getElementById('rateChevron');
+            if (state.ui.rateSectionOpen) {
+                body.classList.remove('hidden');
+                chevron.style.transform = 'rotate(180deg)';
+            } else {
+                body.classList.add('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+            setRateMode(state.settings.lastRateMode || 'shift');
+        }
+
+        function setRateMode(mode) {
+            state.settings.lastRateMode = mode;
+            const shiftBtn = document.getElementById('rateModeShiftBtn');
+            const hourBtn = document.getElementById('rateModeHourBtn');
+            const shiftGroup = document.getElementById('shiftRateInputGroup');
+            const hourGroup = document.getElementById('hourRateInputGroup');
+
+            if (mode === 'shift') {
+                shiftBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-rose-500 text-white border-rose-500';
+                hourBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-white text-slate-600 border-rose-200';
+                shiftGroup.classList.remove('hidden');
+                hourGroup.classList.add('hidden');
+            } else {
+                hourBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-rose-500 text-white border-rose-500';
+                shiftBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold border transition flex items-center justify-center gap-1.5 bg-white text-slate-600 border-rose-200';
+                hourGroup.classList.remove('hidden');
+                shiftGroup.classList.add('hidden');
+            }
+            updateEstimatedPreview();
+        }
+
+        function computeShiftMetrics(amount, rateMode, shiftRate, hourlyRate, hoursPerShift) {
+            const shiftsNum = parseFloat(amount) || 0;
+            const hps = parseFloat(hoursPerShift) > 0 ? parseFloat(hoursPerShift) : 24;
+            const totalHours = shiftsNum * hps;
+
+            let estimatedIncome = 0;
+            if (rateMode === 'shift') {
+                estimatedIncome = shiftsNum * (parseFloat(shiftRate) || 0);
+            } else if (rateMode === 'hour') {
+                estimatedIncome = totalHours * (parseFloat(hourlyRate) || 0);
+            }
+
+            return { totalHours, estimatedIncome };
+        }
+
+        function getCurrentFormRateData() {
+            const amount = parseFloat(document.getElementById('selectedAmount').value) || 0;
+            const mode = state.settings.lastRateMode || 'shift';
+
+            if (mode === 'shift') {
+                const shiftRate = parseFloat(document.getElementById('rateAmountInput').value) || 0;
+                const hoursPerShift = parseFloat(document.getElementById('hoursPerShiftInput').value) || 24;
+                const metrics = computeShiftMetrics(amount, 'shift', shiftRate, 0, hoursPerShift);
+                return {
+                    rateMode: 'shift',
+                    shiftRate,
+                    hourlyRate: 0,
+                    hoursPerShift,
+                    totalHours: metrics.totalHours,
+                    estimatedIncome: metrics.estimatedIncome
+                };
+            } else {
+                const hourlyRate = parseFloat(document.getElementById('hourlyRateInput').value) || 0;
+                const hoursPerShift = parseFloat(document.getElementById('hoursPerShiftForHourlyInput').value) || 24;
+                const metrics = computeShiftMetrics(amount, 'hour', 0, hourlyRate, hoursPerShift);
+                return {
+                    rateMode: 'hour',
+                    shiftRate: 0,
+                    hourlyRate,
+                    hoursPerShift,
+                    totalHours: metrics.totalHours,
+                    estimatedIncome: metrics.estimatedIncome
+                };
+            }
+        }
+
+        function updateEstimatedPreview() {
+            const data = getCurrentFormRateData();
+            document.getElementById('estimatedShiftMoney').textContent = formatCurrency(data.estimatedIncome);
+            const badge = document.getElementById('rateBadgePreview');
+            badge.textContent = data.estimatedIncome > 0 ? formatCurrency(data.estimatedIncome) : '';
+        }
+
+        function handleSaveShift(event) {
+            event.preventDefault();
+
+            const institution = document.getElementById('selectedInstitution').value.trim();
+            const startDate = document.getElementById('shiftDate').value;
+            const amount = parseFloat(document.getElementById('selectedAmount').value);
+            const note = document.getElementById('shiftNote').value.trim();
+
+            if (!institution) {
+                showToast('Seleccioná o agregá una institución.', '🏥');
+                return;
+            }
+            if (!startDate) {
+                showToast('Elegí la fecha de inicio.', '📅');
+                return;
+            }
+            const todayISO = getTodayISO();
+            if (startDate > todayISO) {
+                showToast(`No se pueden cargar guardias a futuro (máximo hoy ${formatDateDisplay(todayISO)}).`, '📅', 7000);
+                return;
+            }
+            if (isNaN(amount) || amount <= 0) {
+                showToast('Indicá una cantidad de guardias válida.', '⏱️');
+                return;
+            }
+
+            const existingSameDay = state.shifts.filter(s =>
+                s.startDate === startDate && s.id !== state.ui.editingShiftId
+            );
+            const existingDayTotal = existingSameDay.reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
+            const projectedDayTotal = existingDayTotal + amount;
+            let sameDayNotice = '';
+
+            if (existingSameDay.length > 0 || projectedDayTotal > 2.5) {
+                sameDayNotice = existingSameDay.length > 0
+                    ? `Ya había ${formatShiftCount(existingDayTotal)} cargadas el ${formatDateDisplay(startDate)}; con esta sumás ${formatShiftCount(projectedDayTotal)} ese mismo día.`
+                    : `Estás cargando ${formatShiftCount(projectedDayTotal)} en el mismo día (${formatDateDisplay(startDate)}).`;
+                const warnBox = document.getElementById('sameDayWarningBox');
+                const warnText = document.getElementById('sameDayWarningText');
+                if (warnBox && warnText) {
+                    warnText.textContent = sameDayNotice;
+                    warnBox.classList.remove('hidden');
+                }
+            } else {
+                const warnBox = document.getElementById('sameDayWarningBox');
+                if (warnBox) warnBox.classList.add('hidden');
+            }
+
+            const [yearStr, monthStr] = startDate.split('-');
+            const year = parseInt(yearStr, 10);
+            const monthIndex = parseInt(monthStr, 10) - 1;
+            const rateData = getCurrentFormRateData();
+
+            state.settings.lastShiftRate = rateData.shiftRate;
+            state.settings.lastHourlyRate = rateData.hourlyRate;
+            state.settings.lastHoursPerShift = rateData.hoursPerShift;
+
+            const duplicateIndex = state.shifts.findIndex(s =>
+                s.startDate === startDate &&
+                s.institution.toLowerCase() === institution.toLowerCase() &&
+                s.id !== state.ui.editingShiftId
+            );
+
+            if (state.ui.editingShiftId) {
+                const idx = state.shifts.findIndex(s => s.id === state.ui.editingShiftId);
+                if (idx !== -1) {
+                    state.shifts[idx] = {
+                        ...state.shifts[idx],
+                        institution,
+                        startDate,
+                        year,
+                        monthIndex,
+                        amount,
+                        note,
+                        ...rateData,
+                        updatedAt: new Date().toISOString()
+                    };
+                }
+                state.ui.editingShiftId = null;
+                document.getElementById('saveBtnLabel').textContent = 'Guardar Guardia';
+                showToast('¡Guardia actualizada con éxito!', '💖', 7000);
+            } else if (duplicateIndex !== -1) {
+                const repeatedShift = state.shifts[duplicateIndex];
+                const repeatedSummary = `${formatShiftCount(repeatedShift.amount)} en ${repeatedShift.institution} (${formatDateDisplay(repeatedShift.startDate)})`;
+                const keptSummary = `${formatShiftCount(amount)} en ${institution} (${formatDateDisplay(startDate)})`;
+
+                state.shifts[duplicateIndex] = {
+                    ...repeatedShift,
+                    institution,
+                    startDate,
+                    year,
+                    monthIndex,
+                    amount,
+                    note: note || repeatedShift.note || '',
+                    ...rateData,
+                    updatedAt: new Date().toISOString()
+                };
+
+                const warnBox = document.getElementById('sameDayWarningBox');
+                const warnText = document.getElementById('sameDayWarningText');
+                if (warnBox && warnText) {
+                    warnText.textContent = `Repetido detectado: ${repeatedSummary}. Se mantiene actualizado: ${keptSummary}.`;
+                    warnBox.classList.remove('hidden');
+                }
+                launchConfetti();
+                showToast(`Repetido: ${repeatedSummary} → Se mantiene: ${keptSummary}`, '♻️', 7000);
+            } else {
+                state.shifts.unshift({
+                    id: `shift-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    institution,
+                    startDate,
+                    year,
+                    monthIndex,
+                    amount,
+                    note,
+                    ...rateData,
+                    createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString()
+                });
+                launchConfetti();
+                if (sameDayNotice) {
+                    showToast(`Guardada con aviso: ${sameDayNotice}`, '⚠️', 7500);
+                } else {
+                    const sweetMsg = SAVE_LOVE_MESSAGES[Math.floor(Math.random() * SAVE_LOVE_MESSAGES.length)];
+                    const extraNote = LOVE_NOTES[Math.floor(Math.random() * LOVE_NOTES.length)];
+                    showToast(
+                        `¡${formatShiftCount(amount)} cargadas en ${institution}!`,
+                        '💖',
+                        7500,
+                        `${sweetMsg} · ${extraNote}`
+                    );
+                }
+            }
+
+            state.ui.selectedYear = year;
+            state.ui.selectedMonth = monthIndex;
+            state.settings.dismissedInactivityDate = null;
+
+            saveToStorage();
+            resetShiftFormInputs();
+            renderAll();
+        }
+
+        function resetShiftFormInputs() {
+            document.getElementById('shiftNote').value = '';
+            document.getElementById('customAmountInput').value = '';
+            const todayISO = getTodayISO();
+            const dateEl = document.getElementById('shiftDate');
+            if (dateEl) {
+                dateEl.max = todayISO;
+                dateEl.value = todayISO;
+            }
+            const defaultRoca = state.institutions.find(i => i.name.toLowerCase() === 'sanatorio roca') || state.institutions[0];
+            if (defaultRoca) {
+                document.getElementById('selectedInstitution').value = defaultRoca.name;
+            }
+            selectShiftAmount(1);
+            renderInstitutions();
+            updateEstimatedPreview();
+        }
+
+        function editShift(id) {
+            const target = state.shifts.find(s => s.id === id);
+            if (!target) return;
+
+            state.ui.editingShiftId = target.id;
+            document.getElementById('selectedInstitution').value = target.institution;
+            document.getElementById('shiftDate').value = target.startDate;
+            document.getElementById('shiftNote').value = target.note || '';
+
+            const presets = [0.5, 1, 1.5, 2, 2.5];
+            if (presets.includes(Number(target.amount))) {
+                selectShiftAmount(Number(target.amount));
+            } else {
+                document.getElementById('customAmountInput').value = target.amount;
+                handleCustomAmount(target.amount);
+            }
+
+            state.ui.rateSectionOpen = true;
+            applyRateSectionVisibility();
+            setRateMode(target.rateMode || 'shift');
+            document.getElementById('rateAmountInput').value = target.shiftRate || '';
+            document.getElementById('hoursPerShiftInput').value = target.hoursPerShift || 24;
+            document.getElementById('hourlyRateInput').value = target.hourlyRate || '';
+            document.getElementById('hoursPerShiftForHourlyInput').value = target.hoursPerShift || 24;
+            updateEstimatedPreview();
+
+            document.getElementById('saveBtnLabel').textContent = 'Actualizar Guardia';
+            renderInstitutions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('Editando guardia seleccionada ✏️');
+        }
+
+        function deleteShift(id) {
+            state.shifts = state.shifts.filter(s => s.id !== id);
+            if (state.ui.editingShiftId === id) {
+                state.ui.editingShiftId = null;
+                document.getElementById('saveBtnLabel').textContent = 'Guardar Guardia';
+            }
+            saveToStorage();
+            renderAll();
+            showToast('Guardia eliminada 🗑️');
+        }
+
+        function changeMonth(delta) {
+            let m = state.ui.selectedMonth + delta;
+            let y = state.ui.selectedYear;
+            if (m < 0) {
+                m = 11;
+                y -= 1;
+            } else if (m > 11) {
+                m = 0;
+                y += 1;
+            }
+            state.ui.selectedMonth = m;
+            state.ui.selectedYear = y;
+            renderMonthHeaderAndViews();
+        }
+
+        function switchMainTab(tabName) {
+            state.ui.activeTab = tabName;
+            const map = {
+                registro: { btn: 'tabBtnRegistro', view: 'viewRegistro' },
+                mensual: { btn: 'tabBtnMensual', view: 'viewMensual' },
+                anual: { btn: 'tabBtnAnual', view: 'viewAnual' }
+            };
+
+            Object.entries(map).forEach(([key, cfg]) => {
+                const btn = document.getElementById(cfg.btn);
+                const view = document.getElementById(cfg.view);
+                if (key === tabName) {
+                    btn.className = 'main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 bg-rose-500 text-white shadow-sm';
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = 'main-tab-btn py-2.5 px-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-1.5 text-slate-600 hover:bg-white';
+                    view.classList.add('hidden');
+                }
+            });
+
+            renderMonthHeaderAndViews();
+        }
+
+        function renderMonthHeaderAndViews() {
+            const year = state.ui.selectedYear;
+            const month = state.ui.selectedMonth;
+            document.getElementById('currentMonthLabel').textContent = `${MONTH_NAMES[month]} ${year}`;
+
+            const monthPrefix = `${year}-${String(month + 1).padStart(2, '0')}`;
+            const hasVacationInMonth = state.vacations.some(v =>
+                v.startDate.startsWith(monthPrefix) || v.endDate.startsWith(monthPrefix) ||
+                (v.startDate <= `${monthPrefix}-01` && v.endDate >= `${monthPrefix}-28`)
+            );
+            document.getElementById('monthVacationBadge').classList.toggle('hidden', !hasVacationInMonth);
+
+            const monthShifts = state.shifts
+                .filter(s => s.year === year && s.monthIndex === month)
+                .sort((a, b) => b.startDate.localeCompare(a.startDate));
+
+            const totalMonthShifts = monthShifts.reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
+            const totalMonthHours = monthShifts.reduce((acc, s) => acc + (parseFloat(s.totalHours) || ((parseFloat(s.amount) || 0) * 24)), 0);
+            const totalMonthIncome = monthShifts.reduce((acc, s) => acc + (parseFloat(s.estimatedIncome) || 0), 0);
+
+            document.getElementById('monthTotalPill').textContent = formatShiftCount(totalMonthShifts);
+
+            const listContainer = document.getElementById('shiftsListContainer');
+            if (monthShifts.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="bg-white/80 rounded-3xl p-6 text-center border border-rose-100">
+                        <p class="text-2xl mb-1">🌷</p>
+                        <p class="text-sm font-bold text-slate-600">Sin guardias registradas en ${MONTH_NAMES[month]} ${year}</p>
+                        <p class="text-xs text-slate-400 mt-1">Usá el formulario de arriba para cargar la primera.</p>
+                    </div>
+                `;
+            } else {
+                listContainer.innerHTML = monthShifts.map(s => {
+                    const instObj = state.institutions.find(i => i.name === s.institution);
+                    const icon = getPlaceIcon(instObj?.type || 'Hospital');
+                    return `
+                        <div class="bg-white/95 rounded-2xl p-4 shadow-card border border-rose-100/90 flex items-center justify-between gap-3 transition hover:border-rose-200">
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="text-base">${icon}</span>
+                                    <span class="font-display font-bold text-sm sm:text-base text-slate-800 truncate">${escapeHTML(s.institution)}</span>
+                                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-600 text-xs font-extrabold">
+                                        ${formatShiftCount(s.amount)}
+                                    </span>
+                                </div>
+                                <div class="flex items-center gap-2 text-xs text-slate-400 font-semibold mt-1 flex-wrap">
+                                    <span>📅 ${formatDateDisplay(s.startDate)}</span>
+                                    ${s.estimatedIncome > 0 ? `<span class="text-sage-600 font-bold">· ${formatCurrency(s.estimatedIncome)}</span>` : ''}
+                                    ${s.note ? `<span class="text-slate-500">· "${escapeHTML(s.note)}"</span>` : ''}
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" onclick="editShift('${s.id}')" title="Editar"
+                                    class="p-2 rounded-xl text-slate-400 hover:text-lavender-600 hover:bg-lavender-50 transition">
+                                    <i class="ph-bold ph-pencil-simple text-base"></i>
+                                </button>
+                                <button type="button" onclick="deleteShift('${s.id}')" title="Eliminar"
+                                    class="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                    <i class="ph-bold ph-trash text-base"></i>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            document.getElementById('monthlyTotalShifts').textContent = formatShiftCount(totalMonthShifts);
+            document.getElementById('monthlyTotalHours').textContent = `${totalMonthHours} hs estimadas`;
+            document.getElementById('monthlyEstimatedIncome').textContent = formatCurrency(totalMonthIncome);
+
+            const byInst = {};
+            monthShifts.forEach(s => {
+                if (!byInst[s.institution]) {
+                    byInst[s.institution] = { count: 0, income: 0 };
+                }
+                byInst[s.institution].count += parseFloat(s.amount) || 0;
+                byInst[s.institution].income += parseFloat(s.estimatedIncome) || 0;
+            });
+
+            const breakdownEl = document.getElementById('monthlyBreakdownList');
+            const instEntries = Object.entries(byInst).sort((a, b) => b[1].count - a[1].count);
+            if (instEntries.length === 0) {
+                breakdownEl.innerHTML = `<p class="text-xs text-slate-400 italic">Todavía no hay guardias para desglosar en este mes.</p>`;
+            } else {
+                breakdownEl.innerHTML = instEntries.map(([name, info]) => {
+                    const pct = totalMonthShifts > 0 ? Math.round((info.count / totalMonthShifts) * 100) : 0;
+                    return `
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between text-xs font-bold">
+                                <span class="text-slate-700">${escapeHTML(name)}</span>
+                                <span class="text-rose-500">${formatShiftCount(info.count)} (${pct}%)${info.income > 0 ? ` · ${formatCurrency(info.income)}` : ''}</span>
+                            </div>
+                            <div class="w-full h-2.5 bg-rose-50 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-rose-400 to-lavender-500 rounded-full" style="width: ${pct}%"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const yearShifts = state.shifts.filter(s => s.year === year);
+            const totalYearShifts = yearShifts.reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
+            const totalYearHours = yearShifts.reduce((acc, s) => acc + (parseFloat(s.totalHours) || ((parseFloat(s.amount) || 0) * 24)), 0);
+            const totalYearIncome = yearShifts.reduce((acc, s) => acc + (parseFloat(s.estimatedIncome) || 0), 0);
+
+            document.getElementById('annualYearLabel').textContent = year;
+            document.getElementById('annualChartYear').textContent = year;
+            document.getElementById('annualTotalShifts').textContent = formatShiftCount(totalYearShifts);
+            document.getElementById('annualTotalHours').textContent = `${totalYearHours} horas trabajadas en ${year}`;
+            document.getElementById('annualEstimatedIncome').textContent = formatCurrency(totalYearIncome);
+
+            const monthlyCounts = MONTH_NAMES.map((mName, idx) => {
+                const cnt = yearShifts
+                    .filter(s => s.monthIndex === idx)
+                    .reduce((acc, s) => acc + (parseFloat(s.amount) || 0), 0);
+                return { mName, idx, cnt };
+            });
+
+            const maxMonthCount = Math.max(...monthlyCounts.map(m => m.cnt), 1);
+            document.getElementById('annualMonthsBars').innerHTML = monthlyCounts.map(m => {
+                const widthPct = Math.round((m.cnt / maxMonthCount) * 100);
+                return `
+                    <button type="button" onclick="jumpToMonth(${year}, ${m.idx})"
+                        class="w-full text-left group py-1 rounded-xl hover:bg-rose-50/60 transition">
+                        <div class="flex items-center justify-between text-xs font-bold mb-1">
+                            <span class="text-slate-600 group-hover:text-rose-600">${m.mName}</span>
+                            <span class="text-slate-500">${formatShiftCount(m.cnt)}</span>
+                        </div>
+                        <div class="w-full h-2 bg-cream-200 rounded-full overflow-hidden">
+                            <div class="h-full bg-rose-400 rounded-full transition-all duration-300" style="width: ${widthPct}%"></div>
+                        </div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function jumpToMonth(year, monthIndex) {
+            state.ui.selectedYear = year;
+            state.ui.selectedMonth = monthIndex;
+            switchMainTab('registro');
+        }
+
+        function openModal(id) {
+            document.getElementById(id).classList.remove('hidden');
+            if (id === 'modalSettings') {
+                populateSettingsModal();
+            }
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function switchSettingsTab(tab) {
+            document.querySelectorAll('.stab-btn').forEach(btn => {
+                const active = btn.dataset.stab === tab;
+                btn.className = active
+                    ? 'stab-btn py-2 px-1 rounded-xl bg-white text-rose-600 shadow-xs font-bold'
+                    : 'stab-btn py-2 px-1 rounded-xl text-slate-600 hover:bg-white/60 font-bold';
+            });
+            document.querySelectorAll('.settings-panel').forEach(panel => {
+                panel.classList.toggle('hidden', panel.id !== `stab-${tab}`);
+            });
+            if (tab === 'perfil') {
+                renderLocalSnapshotsList();
+            }
+        }
+
+        function populateSettingsModal() {
+            const cleanClientId = sanitizeClientIdValue(state.settings.googleClientId);
+            if (cleanClientId !== (state.settings.googleClientId || '')) {
+                state.settings.googleClientId = cleanClientId;
+                saveToStorage(false);
+            }
+            document.getElementById('settingsGoogleClientId').value = cleanClientId;
+            document.getElementById('profTitleInput').value = state.settings.professionalName || 'Dra. Luciana Pereyra';
+            document.getElementById('profSpecialtyInput').value = state.settings.professionalSpecialty || '';
+            document.getElementById('profLicenseInput').value = state.settings.professionalLicense || '';
+            document.getElementById('inactivityEnabledInput').checked = !!state.settings.inactivityEnabled;
+            document.getElementById('inactivityDaysInput').value = state.settings.inactivityDays || 3;
+            document.getElementById('celebrateOnSaveInput').checked = state.settings.celebrateOnSave !== false;
+            document.getElementById('waDefaultDetailsInput').checked = !!state.settings.waIncludeDetails;
+            document.getElementById('waDefaultIncomeInput').checked = !!state.settings.waIncludeIncome;
+            document.getElementById('defaultHoursPerShiftInput').value = state.settings.lastHoursPerShift || 24;
+            renderLocalSnapshotsList();
+            renderVacationsList();
+            renderManageInstitutions();
+        }
+
+        function saveAlertSettings() {
+            state.settings.googleClientId = sanitizeClientIdValue(document.getElementById('settingsGoogleClientId').value);
+            document.getElementById('settingsGoogleClientId').value = state.settings.googleClientId;
+
+            const profTitleEl = document.getElementById('profTitleInput');
+            const profSpecEl = document.getElementById('profSpecialtyInput');
+            const profLicEl = document.getElementById('profLicenseInput');
+            if (profTitleEl) {
+                state.settings.professionalName = profTitleEl.value.trim() || 'Dra. Luciana Pereyra';
+            }
+            if (profSpecEl) {
+                state.settings.professionalSpecialty = profSpecEl.value.trim();
+            }
+            if (profLicEl) {
+                state.settings.professionalLicense = profLicEl.value.trim();
+            }
+
+            state.settings.inactivityEnabled = document.getElementById('inactivityEnabledInput').checked;
+            state.settings.inactivityDays = Math.max(1, parseInt(document.getElementById('inactivityDaysInput').value, 10) || 3);
+            state.settings.celebrateOnSave = !!document.getElementById('celebrateOnSaveInput')?.checked;
+            state.settings.waIncludeDetails = !!document.getElementById('waDefaultDetailsInput')?.checked;
+            state.settings.waIncludeIncome = !!document.getElementById('waDefaultIncomeInput')?.checked;
+            const defHours = Math.max(1, Math.min(72, parseInt(document.getElementById('defaultHoursPerShiftInput')?.value, 10) || 24));
+            state.settings.lastHoursPerShift = defHours;
+            document.getElementById('hoursPerShiftInput').value = defHours;
+            document.getElementById('hoursPerShiftForHourlyInput').value = defHours;
+            updateEstimatedPreview();
+            saveToStorage();
+            renderGreetingAndLoveNote();
+            checkInactivityAlert();
+            showToast('Perfil profesional y ajustes guardados ✨');
+        }
+
+        function addVacationPeriod() {
+            const startDate = document.getElementById('vacStartInput').value;
+            const endDate = document.getElementById('vacEndInput').value;
+            const reason = document.getElementById('vacReasonInput').value.trim() || 'Descanso / Licencia';
+
+            if (!startDate || !endDate) {
+                showToast('Completá las fechas "Desde" y "Hasta".', '📅');
+                return;
+            }
+            if (endDate < startDate) {
+                showToast('La fecha "Hasta" no puede ser anterior a "Desde".', '⚠️');
+                return;
+            }
+
+            state.vacations.unshift({
+                id: `vac-${Date.now()}`,
+                startDate,
+                endDate,
+                reason
+            });
+
+            document.getElementById('vacReasonInput').value = '';
+            saveToStorage();
+            renderVacationsList();
+            checkInactivityAlert();
+            renderMonthHeaderAndViews();
+            showToast('Período libre agregado 🌴');
+        }
+
+        function deleteVacationPeriod(id) {
+            state.vacations = state.vacations.filter(v => v.id !== id);
+            saveToStorage();
+            renderVacationsList();
+            checkInactivityAlert();
+            renderMonthHeaderAndViews();
+        }
+
+        function renderVacationsList() {
+            const container = document.getElementById('vacationsList');
+            if (!state.vacations.length) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic">No hay licencias ni vacaciones cargadas.</p>`;
+                return;
+            }
+            container.innerHTML = state.vacations.map(v => `
+                <div class="p-3 rounded-2xl bg-lavender-50/70 border border-lavender-100 flex items-center justify-between gap-2">
+                    <div>
+                        <p class="text-xs font-extrabold text-lavender-700">🌴 ${escapeHTML(v.reason)}</p>
+                        <p class="text-[11px] text-slate-600 font-semibold">${formatDateDisplay(v.startDate)} → ${formatDateDisplay(v.endDate)}</p>
+                    </div>
+                    <button type="button" onclick="deleteVacationPeriod('${v.id}')" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                        <i class="ph-bold ph-trash"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function renderManageInstitutions() {
+            const container = document.getElementById('manageInstitutionsList');
+            container.innerHTML = state.institutions.map(inst => {
+                const isRoca = inst.name.toLowerCase() === 'sanatorio roca';
+                return `
+                    <div class="p-3 rounded-2xl bg-cream-100 border border-rose-100 flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <span>${getPlaceIcon(inst.type)}</span>
+                            <div>
+                                <p class="text-xs font-bold text-slate-800">${escapeHTML(inst.name)}</p>
+                                <p class="text-[10px] font-bold uppercase text-rose-400">${escapeHTML(inst.type)}</p>
+                            </div>
+                        </div>
+                        ${!isRoca && state.institutions.length > 1 ? `
+                            <button type="button" onclick="removeInstitution('${inst.id}')" class="p-1.5 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                                <i class="ph-bold ph-trash"></i>
+                            </button>
+                        ` : `<span class="text-[10px] font-bold text-slate-400 px-2">Predeterminado</span>`}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function removeInstitution(id) {
+            const target = state.institutions.find(i => i.id === id);
+            if (target && target.name.toLowerCase() === 'sanatorio roca') {
+                showToast('Sanatorio Roca siempre se mantiene disponible 🏨', 'ℹ️');
+                return;
+            }
+            state.institutions = state.institutions.filter(i => i.id !== id);
+            if (target && document.getElementById('selectedInstitution').value === target.name) {
+                const defaultRoca = state.institutions.find(i => i.name.toLowerCase() === 'sanatorio roca') || state.institutions[0];
+                document.getElementById('selectedInstitution').value = defaultRoca?.name || '';
+            }
+            saveToStorage();
+            renderInstitutions();
+            renderManageInstitutions();
+            showToast('Lugar eliminado');
+        }
+
+        function formatDateDisplay(iso) {
+            if (!iso || !iso.includes('-')) return iso || '';
+            const [y, m, d] = iso.split('-');
+            return `${d}/${m}/${y}`;
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function escapeAttr(str) {
+            return String(str || '').replace(/'/g, "\\'");
+        }
+
+        function renderAll() {
+            renderGreetingAndLoveNote();
+            checkInactivityAlert();
+            renderInstitutions();
+            renderMonthHeaderAndViews();
+            updateEstimatedPreview();
+            setOnlineSyncBadge(driveSyncInFlight ? 'syncing' : 'synced');
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                setupProgressiveWebApp();
+                loadFromStorage();
+                const selectedInstEl = document.getElementById('selectedInstitution');
+                const defaultRoca = state.institutions.find(i => i.name.toLowerCase() === 'sanatorio roca') || state.institutions[0];
+                if (selectedInstEl && defaultRoca) {
+                    selectedInstEl.value = defaultRoca.name;
+                }
+                const todayISO = getTodayISO();
+                const dateEl = document.getElementById('shiftDate');
+                if (dateEl) {
+                    dateEl.max = todayISO;
+                    dateEl.value = todayISO;
+                }
+                if (state.settings.lastShiftRate) {
+                    const el = document.getElementById('rateAmountInput');
+                    if (el) el.value = state.settings.lastShiftRate;
+                }
+                if (state.settings.lastHourlyRate) {
+                    const el = document.getElementById('hourlyRateInput');
+                    if (el) el.value = state.settings.lastHourlyRate;
+                }
+                if (state.settings.lastHoursPerShift) {
+                    const el1 = document.getElementById('hoursPerShiftInput');
+                    const el2 = document.getElementById('hoursPerShiftForHourlyInput');
+                    if (el1) el1.value = state.settings.lastHoursPerShift;
+                    if (el2) el2.value = state.settings.lastHoursPerShift;
+                }
+
+                selectShiftAmount(1);
+                applyRateSectionVisibility();
+                applySessionUI();
+                renderAll();
+                runSundayAutomaticBackupIfNeeded();
+            } catch (err) {
+                console.error('Error al inicializar la app:', err);
+                const mainApp = document.getElementById('mainApp');
+                if (mainApp) mainApp.classList.remove('hidden');
+                showToast('La app inició con valores base.', '💖');
+            }
+
+            const modalSettings = document.getElementById('modalSettings');
+            if (modalSettings) {
+                modalSettings.addEventListener('click', (e) => {
+                    if (e.target === modalSettings) closeModal('modalSettings');
+                });
+            }
+
+            const modalWhatsApp = document.getElementById('modalWhatsApp');
+            if (modalWhatsApp) {
+                modalWhatsApp.addEventListener('click', (e) => {
+                    if (e.target === modalWhatsApp) closeModal('modalWhatsApp');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
